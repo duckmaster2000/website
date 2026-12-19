@@ -182,6 +182,182 @@
     return { A, B };
   }
 
+  // ─── Triple Draft, Mega Draft and the draft AI (2026-10-24) ────────────────
+  //
+  // The draft AI scores a card by what its deck still needs (a win condition, two spells, anti-air,
+  // splash, at most one building) and how it fits an elixir curve around 3.6. It never sees hidden
+  // information: only the cards on offer and its own picks.
+
+  const RARITY_VALUE = { common: 1, rare: 1.06, epic: 1.1, legendary: 1.14 };
+  function deckNeeds(ids) {
+    const cards = ids.map((id) => Sim.CARD_MAP[id]).filter(Boolean);
+    const n = (fn) => cards.filter(fn).length;
+    return {
+      win: n((c) => c.winCondition) === 0,
+      spells: n((c) => c.spell && !c.friendly),
+      air: n((c) => !c.spell && (c.targets === 'any' || c.targets === 'air')),
+      splash: n((c) => !c.spell && c.splash > 0),
+      buildings: n((c) => c.building),
+      utility: n((c) => c.spell && c.friendly),
+      avg: cards.length ? cards.reduce((s, c) => s + c.cost, 0) / cards.length : 3.6,
+      count: cards.length,
+    };
+  }
+  /** How much a draft AI wants `id` given the cards it already has (higher is better). */
+  function draftScore(id, have) {
+    const c = Sim.CARD_MAP[id];
+    if (!c) return -99;
+    const need = deckNeeds(have || []);
+    let s = (RARITY_VALUE[c.rarity] || 1) * 10;
+    if (c.winCondition) s += need.win ? 9 : -6;
+    if (c.spell && !c.friendly) s += need.spells < 2 ? 6 : need.spells < 3 ? 0 : -6;
+    if (c.spell && c.friendly) s += need.utility ? -8 : -2;
+    if (c.spell && !c.friendly && !(c.dmg > 0) && !(c.zone && c.zone.kind === 'spawn')) s -= 5; // control spells: fine, but damage first
+    if (!c.spell && (c.targets === 'any' || c.targets === 'air')) s += need.air < 2 ? 5 : 1;
+    if (!c.spell && c.splash > 0) s += need.splash < 1 ? 4 : 0;
+    if (c.building) s += need.buildings ? -7 : 1;
+    if (c.mech && c.mech.elixir) s -= 3;
+    // Curve: pull the average toward 3.6 as the deck fills up
+    const left = Sim.MAX_DECK - need.count;
+    if (left > 0) {
+      const after = (need.avg * need.count + c.cost) / (need.count + 1);
+      s -= Math.abs(after - 3.6) * (need.count >= 4 ? 4 : 1.5);
+    }
+    return s;
+  }
+  function bestPick(options, have) {
+    let best = options[0];
+    let bs = -1e9;
+    options.forEach((id) => { const v = draftScore(id, have); if (v > bs) { bs = v; best = id; } });
+    return best;
+  }
+
+  /** Triple Draft: 8 rounds of 3 cards (one per draft role, no card family twice). Pick 1; the other two are discarded. */
+  function tripleRounds(seed, poolIds) {
+    const rand = rng(seed);
+    const used = new Set();
+    const from = poolIds ? BASE.filter((c) => poolIds.includes(c.id)) : BASE;
+    return DRAFT_ROLES.map((r) => {
+      let options = shuffle(from.filter((c) => r.fn(c) && !used.has(c.slug)), rand).slice(0, 3);
+      if (options.length < 3) options = options.concat(shuffle(from.filter((c) => !used.has(c.slug) && !options.includes(c)), rand).slice(0, 3 - options.length));
+      options.forEach((c) => used.add(c.slug));
+      return { role: r.role, options: options.map((c) => c.id) };
+    });
+  }
+  /** The AI's Triple Draft picks for its own rounds. */
+  function aiTriplePicks(rounds) {
+    const have = [];
+    return rounds.map((r) => { const id = bestPick(r.options, have); have.push(id); return r.options.indexOf(id); });
+  }
+  /** picks[i] = index (0-2) kept in round i; a bad pick keeps option 0. */
+  function tripleDeck(rounds, picks) {
+    return rounds.map((r, i) => r.options[Number.isInteger(picks && picks[i]) && r.options[picks[i]] ? picks[i] : 0]);
+  }
+
+  // Mega Draft: one shared pool of 24 cards (3 per draft role), one ban each, then snake picks.
+  // A card taken or banned is gone for both players.
+  const MEGA_POOL = 24;
+  const MEGA_ORDER = [
+    ['A', 'ban'], ['B', 'ban'],
+    ['A', 'pick'], ['B', 'pick'], ['B', 'pick'], ['A', 'pick'], ['A', 'pick'], ['B', 'pick'], ['B', 'pick'], ['A', 'pick'],
+    ['A', 'pick'], ['B', 'pick'], ['B', 'pick'], ['A', 'pick'], ['A', 'pick'], ['B', 'pick'], ['B', 'pick'], ['A', 'pick'],
+  ];
+  function megaPool(seed, poolIds) {
+    const rand = rng(seed);
+    const used = new Set();
+    const from = poolIds ? BASE.filter((c) => poolIds.includes(c.id)) : BASE;
+    const out = [];
+    DRAFT_ROLES.forEach((r) => {
+      shuffle(from.filter((c) => r.fn(c) && !used.has(c.slug)), rand).slice(0, 3).forEach((c) => { used.add(c.slug); out.push(c.id); });
+    });
+    shuffle(from.filter((c) => !used.has(c.slug)), rand).forEach((c) => { if (out.length < MEGA_POOL) { used.add(c.slug); out.push(c.id); } });
+    return out;
+  }
+  /**
+   * Replay Mega Draft actions ([card ids] in MEGA_ORDER order) against a pool. Illegal actions
+   * stop the replay. Returns { A, B, banned, taken, step, next: { side, kind } | null, ok }.
+   */
+  function megaState(pool, actions) {
+    const st = { A: [], B: [], banned: [], taken: new Set(), step: 0, ok: true };
+    for (const id of (Array.isArray(actions) ? actions : [])) {
+      const slot = MEGA_ORDER[st.step];
+      if (!slot || !pool.includes(id) || st.taken.has(id)) { st.ok = false; break; }
+      st.taken.add(id);
+      if (slot[1] === 'ban') st.banned.push(id); else st[slot[0]].push(id);
+      st.step++;
+    }
+    const slot = MEGA_ORDER[st.step];
+    st.next = slot ? { side: slot[0], kind: slot[1] } : null;
+    return st;
+  }
+  /** The AI's Mega Draft move: ban the card the opponent wants most, otherwise pick for itself. */
+  function aiMegaAction(pool, st) {
+    const left = pool.filter((id) => !st.taken.has(id));
+    if (!st.next || !left.length) return null;
+    const me = st.next.side;
+    if (st.next.kind === 'ban') return bestPick(left, st[me === 'A' ? 'B' : 'A']);
+    return bestPick(left, st[me]);
+  }
+  /** Finish a Mega Draft with the AI playing every remaining move (any side). */
+  function megaFinish(pool, actions) {
+    const acts = (Array.isArray(actions) ? actions : []).slice();
+    let st = megaState(pool, acts);
+    if (!st.ok) { acts.length = st.step; st = megaState(pool, acts); }
+    while (st.next) { acts.push(aiMegaAction(pool, st)); st = megaState(pool, acts); }
+    return { actions: acts, state: st };
+  }
+
+  /**
+   * 2v2: a partner deck that covers what your deck lacks (anti-air, a building, spells, splash)
+   * and shares no card family with it.
+   */
+  function partnerDeck(myIds, seed) {
+    const rand = rng(seed || 1);
+    const mine = (Array.isArray(myIds) ? myIds : []).map((id) => Sim.CARD_MAP[id]).filter(Boolean);
+    const need = deckNeeds(mine.map((c) => c.id));
+    const slugs = new Set(mine.map((c) => c.slug));
+    const pool = shuffle(BASE.filter((c) => !slugs.has(c.slug)), rand);
+    const have = [];
+    while (have.length < Sim.MAX_DECK && pool.length) {
+      let best = null;
+      let bs = -1e9;
+      pool.forEach((c) => {
+        if (have.some((id) => Sim.CARD_MAP[id].slug === c.slug)) return;
+        let v = draftScore(c.id, have) + rand() * 0.5;
+        if (need.air < 2 && !c.spell && (c.targets === 'any' || c.targets === 'air')) v += 3;
+        if (!need.buildings && c.building && !(c.mech && c.mech.elixir)) v += 3;
+        if (need.spells < 2 && c.spell && !c.friendly) v += 2;
+        if (!need.splash && !c.spell && c.splash > 0) v += 2;
+        if (v > bs) { bs = v; best = c; }
+      });
+      if (!best) break;
+      have.push(best.id);
+      pool.splice(pool.indexOf(best), 1);
+    }
+    return have;
+  }
+
+  // Classic Decks: fixed, validated archetype decks (shown in full before the match, never changed)
+  const PRESET_DECKS = [
+    { id: 'beatdown', name: 'Titan Beatdown', blurb: 'A Rock Titan with support behind it. Build one huge push.', cards: ['rocktitan', 'medicbot', 'flarepod', 'nanodrones', 'firebomb', 'shock', 'junkpack', 'bonecrypt'] },
+    { id: 'siege', name: 'Siege Line', blurb: 'Park a Siege Tank at the bridge and defend it.', cards: ['siege', 'boltturret', 'flakgunner', 'shieldknight', 'rocketrain', 'firebomb', 'mechmice', 'sparkspirit'] },
+    { id: 'bait', name: 'Biker Bait', blurb: 'Swarms everywhere: bait out their splash, then send the Bikers.', cards: ['goblinbikers', 'beeblitz', 'mechmice', 'lizarddash', 'voltbug', 'shock', 'firebomb', 'teslapit'] },
+    { id: 'cycle', name: 'Ram Cycle', blurb: 'Cheap cards and a Ram Hog every 20 seconds.', cards: ['ramhog', 'sparkspirit', 'mechmice', 'flakgunner', 'crickethop', 'shock', 'rocketrain', 'boltturret'] },
+    { id: 'bridge', name: 'Bridge Spam', blurb: 'Fast threats at the bridge, one after another.', cards: ['moledriller', 'phantomrider', 'wolfpack', 'crickethop', 'voltbug', 'cryocaster', 'tartrap', 'firebomb'] },
+    { id: 'control', name: 'Spire Control', blurb: 'Defend with the Inferno Spire, chip with the Thorn Golem.', cards: ['thorngolem', 'infernospire', 'siphonpriest', 'hawkstrike', 'orbitallaser', 'shock', 'scrapbots', 'guardian'] },
+    { id: 'air', name: 'Air Armada', blurb: 'A Storm Zeppelin and a sky full of support.', cards: ['stormzeppelin', 'hawkstrike', 'nanodrones', 'beeblitz', 'flarepod', 'frostnova', 'shock', 'mechmice'] },
+  ];
+  const PRESET_MAP = Object.fromEntries(PRESET_DECKS.map((d) => [d.id, d]));
+
+  // Elixir Economy: fixed defensive puzzles. Almost no regeneration (0.1×), a set budget, and a
+  // designer's par (one efficient answer is listed). Stars: survive, no tower lost, spent <= par.
+  const ECONOMY = [
+    { id: 'tank', name: 'Hold the Brawler', budget: 9, par: 6, answer: 'Bolt Turret in the middle, then Junk Pack or any cheap swarm on the Brawler.', waves: [{ at: 3, units: [{ card: 'brawler', n: 1, lane: 0 }, { card: 'voltbug', n: 1, lane: 0 }] }] },
+    { id: 'swarm', name: 'Swarm Storm', budget: 8, par: 5, answer: 'Rocket Rain on the swarm, then Shock or a cheap troop on what is left.', waves: [{ at: 3, units: [{ card: 'junkpack', n: 1, lane: 1 }, { card: 'antmarch', n: 1, lane: 1 }] }, { at: 9, units: [{ card: 'beeblitz', n: 1, lane: 0 }] }] },
+    { id: 'air', name: 'Air Raid', budget: 10, par: 7, answer: 'Flak Tower in the middle covers both, plus a cheap air-targeting troop.', waves: [{ at: 3, units: [{ card: 'flybombers', n: 1, lane: 0 }] }, { at: 10, units: [{ card: 'hawkstrike', n: 1, lane: 1 }] }] },
+    { id: 'double', name: 'Two-Lane Squeeze', budget: 12, par: 9, answer: 'Answer the Ram Hog with a building, the Wolf Pack with splash; never overspend on one lane.', waves: [{ at: 3, units: [{ card: 'ramhog', n: 1, lane: 0 }] }, { at: 4, units: [{ card: 'wolfpack', n: 1, lane: 1 }] }] },
+  ];
+
   function entries(ids, level, evoIds) {
     const evo = new Set(evoIds || []);
     return ids.map((id) => ({ id, level, abilityUnlocked: false, mastery: 0, evo: evo.has(id) }));
@@ -276,12 +452,12 @@
   // `base` is the defender's average card level, so the waves scale with the player (offset -2..+2)
   function survivalWaves(seed, base, offset) {
     const rand = rng(seed);
-    const b = clamp(Math.round(base || 1), 1, 14);
+    const b = clamp(Math.round(base || 1), 1, Sim.MAX_LEVEL);
     const off = offset == null ? 0 : offset;
     const waves = [];
     for (let i = 0; i < 10; i++) {
       const tierIdx = Math.min(WAVE_POOLS.length - 1, Math.floor(i / 2));
-      const level = clamp(b - 1 + off + Math.floor(i / 3), 1, 14);
+      const level = clamp(b - 1 + off + Math.floor(i / 3), 1, Sim.MAX_LEVEL);
       const units = [];
       const groups = i < 3 ? 1 : i < 7 ? 2 : 3;
       const lane = i % 2;
@@ -322,11 +498,11 @@
   // Elite Endurance: survival that keeps going, every wave a little bigger than the last
   function endlessWaves(seed, base) {
     const rand = rng(seed);
-    const b = clamp(Math.round(base || 1), 1, 14);
+    const b = clamp(Math.round(base || 1), 1, Sim.MAX_LEVEL);
     const waves = [];
     for (let i = 0; i < 36; i++) {
       const tierIdx = Math.min(WAVE_POOLS.length - 1, Math.floor(i / 3));
-      const level = clamp(b - 2 + Math.floor(i / 4), 1, 14);
+      const level = clamp(b - 2 + Math.floor(i / 4), 1, Sim.MAX_LEVEL);
       const groups = Math.min(4, 1 + Math.floor(i / 5));
       const units = [];
       for (let g = 0; g < groups; g++) {
@@ -367,6 +543,41 @@
   //   checkpoints  [{ at (match seconds), rarity }]: when each choice opens and the rarity both offers have
   //   choiceSecs   how long a choice stays open before the left offer is taken
   //   rules        extra engine rules for the variant
+  // Custom Match: only these knobs, each clamped; everything else is the normal battle.
+  const CUSTOM_OBJECTIVES = {
+    none: {},
+    sudden: { crownsToWin: 1, overtime: 0 },
+    touchdown: { noTowers: ['A', 'B'], touchdown: { depth: 2.5 }, scoreToWin: 3 },
+    capture: { noTowers: ['A', 'B'], capture: { spots: [{ x: Sim.BRIDGES[0].cx, y: 16 }, { x: Sim.BRIDGES[1].cx, y: 16 }], r: 2.3, rate: 4 }, scoreToWin: 100 },
+    payload: { noTowers: ['A', 'B'], payload: { x: Sim.BRIDGES[0].cx, r: 2.2, speed: 0.45, end: 3 } },
+    treasure: { noTowers: ['A', 'B'], treasure: { every: 18, life: 20, r: 1.4, hold: 1.2, elixir: 2 }, scoreToWin: 5 },
+  };
+  const CUSTOM_DEFAULT = { elixir: 1, infinite: false, regulation: 180, overtime: 60, startElixir: 5, level: 0, towerHp: 1, rage: false, unitCap: 0, objective: 'none' };
+  function cleanCustom(raw) {
+    const r = raw && typeof raw === 'object' ? raw : {};
+    const pick = (v, list, d) => (list.includes(v) ? v : d);
+    return {
+      elixir: pick(Number(r.elixir), [0.5, 1, 1.5, 2, 3], 1),
+      infinite: !!r.infinite,
+      regulation: pick(Number(r.regulation), [60, 120, 180, 240, 300], 180),
+      overtime: pick(Number(r.overtime), [0, 30, 60, 120], 60),
+      startElixir: pick(Number(r.startElixir), [0, 3, 5, 7, 10], 5),
+      level: pick(Number(r.level), [0, 1, 5, 9, 11, 14, 16], 0),
+      towerHp: pick(Number(r.towerHp), [0.5, 0.75, 1, 1.5, 2], 1),
+      rage: !!r.rage,
+      unitCap: pick(Number(r.unitCap), [0, 10, 20, 40], 0),
+      objective: CUSTOM_OBJECTIVES[r.objective] ? r.objective : 'none',
+    };
+  }
+  function customRules(raw) {
+    const c = cleanCustom(raw);
+    const rules = { elixirPhases: [{ at: 0, mult: c.elixir }], overtimeMult: Math.max(c.elixir, c.elixir * 2 > 4 ? 4 : c.elixir * 2), regulation: c.regulation, overtime: c.overtime, startElixir: c.startElixir, infiniteElixir: c.infinite, unitCap: c.unitCap || (c.infinite ? 30 : 0) };
+    if (c.level) { rules.cardLevel = c.level; rules.towerLevel = c.level; }
+    if (c.towerHp !== 1) rules.towerHp = { princess: c.towerHp, king: c.towerHp };
+    if (c.rage) rules.cardMods = [{ when: { all: true }, speed: 1.3, cd: 0.75 }];
+    return { ...rules, ...CUSTOM_OBJECTIVES[c.objective] };
+  }
+
   const CHAOS_STD_CHECKPOINTS = [{ at: 1, rarity: 'common' }, { at: 45, rarity: 'common' }, { at: 90, rarity: 'rare' }, { at: 135, rarity: 'rare' }, { at: 180, rarity: 'epic' }];
   const CHAOS_VARIANTS = [
     { id: 'standard', name: 'Standard', blurb: 'Build a deck from the pool. Upgrade it as you fight.', checkpoints: CHAOS_STD_CHECKPOINTS },
@@ -401,7 +612,7 @@
       rewards: { play: 25, win: 110, first: { gold: 300, chest: true, wild: 1 }, milestones: [{ wins: 3, gold: 250 }, { wins: 10, gold: 500, chest: true }, { wins: 25, badge: 'mutator' }] },
       build(c) {
         const v = CHAOS_VARIANT_MAP[c.tier] || CHAOS_VARIANTS[0];
-        const rules = { ...(v.rules || {}), cardLevel: CHAOS_LEVEL, evo: { disabled: true }, upgrades: { checkpoints: v.checkpoints, choiceSecs: CHAOS_CHOICE_SECS, pause: true, autoPick: 0, perCard: 1 } };
+        const rules = { ...(v.rules || {}), cardLevel: CHAOS_LEVEL, towerLevel: CHAOS_LEVEL, evo: { disabled: true }, upgrades: { checkpoints: v.checkpoints, choiceSecs: CHAOS_CHOICE_SECS, pause: true, autoPick: 0, perCard: 1 } };
         if (v.deck === 'draft') {
           const rounds = c.rounds || draftRounds(c.seed, Sim.CHAOS_POOL);
           const d = draftDecks(rounds, c.picks);
@@ -631,7 +842,7 @@
       rewards: { play: 30, win: 150, first: { gold: 350, chest: true, wild: 1 }, milestones: [{ wins: 3, gold: 300 }, { wins: 10, gold: 500, chest: true }] },
       build(c) {
         const t = BOSS_TIERS.find((b) => b.id === c.tier) || BOSS_TIERS[0];
-        return { rules: { noTowers: ['B'], guard: true, timeout: 'defend', regulation: 180, overtime: 0, boss: { at: 3, card: 'colossus', lane: rng(c.seed)() < 0.5 ? 0 : 1, level: clamp(c.level + t.offset, 1, 14), extraSummon: !!t.extraSummon } }, scripted: true };
+        return { rules: { noTowers: ['B'], guard: true, timeout: 'defend', regulation: 180, overtime: 0, boss: { at: 3, card: 'colossus', lane: rng(c.seed)() < 0.5 ? 0 : 1, level: clamp(c.level + t.offset, 1, Sim.MAX_LEVEL), extraSummon: !!t.extraSummon } }, scripted: true };
       },
       score(r) { return r.result === 'win' ? 1000 + Math.round((r.timeLeft || 0) * 10) + (r.towersStanding || 0) * 150 : Math.round((1 - (r.bossHpFrac == null ? 1 : r.bossHpFrac)) * 800); },
     },
@@ -762,7 +973,7 @@
       win: 'Destroy the King Tower.', loss: 'Out of plays with nothing left, or time runs out.', random: null, fixed: 'The base layout.', scripted: true,
       rewards: { play: 30, win: 140, first: { gold: 300, chest: true }, milestones: [{ wins: 3, gold: 250 }] },
       build(c) {
-        const L = clamp(c.level, 1, 14);
+        const L = clamp(c.level, 1, Sim.MAX_LEVEL);
         const defenses = [
           { card: 'infernospire', side: 'B', x: 6, y: 9.5, level: L }, { card: 'infernospire', side: 'B', x: 12, y: 9.5, level: L },
           { card: 'infernospire', side: 'B', x: 9, y: 6.2, level: L },
@@ -783,7 +994,7 @@
       rewards: { play: 30, win: 150, first: { gold: 350, chest: true, wild: 1 }, milestones: [{ wins: 3, gold: 300 }] },
       build(c) {
         const b = BOSS_RUSH.find((x) => x.id === c.tier) || BOSS_RUSH[0];
-        return { rules: { noTowers: ['B'], guard: true, timeout: 'defend', regulation: 180, overtime: 0, boss: { at: 3, card: b.card, lane: rng(c.seed)() < 0.5 ? 0 : 1, level: clamp(c.level, 1, 14) } }, scripted: true };
+        return { rules: { noTowers: ['B'], guard: true, timeout: 'defend', regulation: 180, overtime: 0, boss: { at: 3, card: b.card, lane: rng(c.seed)() < 0.5 ? 0 : 1, level: clamp(c.level, 1, Sim.MAX_LEVEL) } }, scripted: true };
       },
       score(r) { return r.result === 'win' ? 1000 + Math.round((r.timeLeft || 0) * 10) : Math.round((1 - (r.bossHpFrac == null ? 1 : r.bossHpFrac)) * 800); },
     },
@@ -797,6 +1008,121 @@
       rewards: { play: 30, win: 300, first: { gold: 400, chest: true, wild: 2 }, milestones: [{ wins: 1, badge: 'survivor' }] },
       build(c) { return { rules: { noTowers: ['B'], guard: true, timeout: 'survive', regulation: 560, overtime: 0, waves: endlessWaves(2000 + (c.week || 0), c.level) }, scripted: true }; },
       score(r) { return (r.waves || 0) * 100 + (r.towersStanding || 0) * 100; },
+    },
+    // ─── Mode library, part 2 (2026-10-24): again only added, nothing above changed ───
+    {
+      id: 'duo', name: '2v2 Battle', icon: '🤝', art: 'mirror', category: 'Team', difficulty: 3, deck: 'own',
+      modes: ['ai'], schedule: 'library', team: true,
+      tagline: 'You and a bot partner against two bots. Shared towers, your own elixir.',
+      desc: 'Four players, two teams. You and your partner each have your own deck, hand and elixir bar (the normal rate), and a card you play never costs your partner anything. The team shares its three towers and its crowns. Your partner is a bot whose deck is built to cover what yours lacks (anti-air, a building, spells, splash); after you play a card it waits a moment, so you don\'t both answer the same push. Allies never damage each other.',
+      rules: ['Each player: own deck, hand and elixir (1× rate, 2× in the last minute).', 'Team towers have 30% more health (each team has two attackers).', 'Normal crown rules for the team. Online 2v2 is not available: the server only runs 1v1 rooms.'],
+      win: 'Normal battle rules, as a team.', loss: 'Normal battle rules, as a team.', random: 'Your partner\'s and the second opponent\'s decks.', fixed: 'The rules.',
+      rewards: STD_REWARDS,
+      build(c) {
+        const rand = rng(c.seed ^ 0x2f2f2f);
+        const mine = c.decks && c.decks.A ? c.decks.A.map((e) => (typeof e === 'string' ? e : e.id)) : [];
+        const A2 = c.partner && c.partner.length === 8 ? c.partner : partnerDeck(mine, c.seed);
+        const B2 = c.foe2 && c.foe2.length === 8 ? c.foe2 : randomDeck(rand);
+        return { rules: { duo: true, towerHp: { princess: 1.3, king: 1.3 } }, decks: { A: c.decks && c.decks.A, B: c.decks && c.decks.B, A2: entries(A2, c.level), B2: entries(B2, c.level) } };
+      },
+    },
+    {
+      id: 'tripledraft', name: 'Triple Draft', icon: '🃏', art: 'draft', category: 'Deck building', difficulty: 3, deck: 'triple',
+      modes: ['ai'], schedule: 'library',
+      tagline: 'Three cards a round. Keep one. Build a deck with a plan.',
+      desc: 'Eight rounds, one per role (win condition, big spell, small spell, anti-air, splash, building, bruiser, cycle card). Each round shows three cards with cost, stats and role; you keep one and the other two are discarded. The AI drafts its own deck from its own offers the same way. Unlike Draft Duel, nothing you pass goes to the opponent.',
+      rules: ['8 rounds of 3 cards; keep 1 (the rest are discarded).', 'The AI drafts separately from its own rounds, by the same rules.', 'Both decks at your average card level; no Evolutions. Then a normal battle.'],
+      win: 'Normal battle rules.', loss: 'Normal battle rules.', random: 'The 24 cards you are offered (no family twice).', fixed: 'The role order and the battle rules.',
+      rewards: { ...STD_REWARDS, win: 110 },
+      build(c) {
+        const rounds = c.rounds || tripleRounds(c.seed);
+        const aiRounds = tripleRounds((c.seed ^ 0x5bd1e995) >>> 0);
+        const A = tripleDeck(rounds, c.picks);
+        const B = tripleDeck(aiRounds, aiTriplePicks(aiRounds));
+        return { rules: { evo: { disabled: true } }, decks: { A: entries(A, c.level), B: entries(B, c.level) }, rounds };
+      },
+    },
+    {
+      id: 'megadraft', name: 'Mega Draft', icon: '🗃️', art: 'draft', category: 'Deck building', difficulty: 4, deck: 'mega',
+      modes: ['ai'], schedule: 'library',
+      tagline: 'One pool of 24. A ban each, then snake picks.',
+      desc: 'Both players draft from the same 24-card pool, all of it visible. First each side bans one card, then picks go A, B, B, A, A, B, B, A … until both decks have 8. A card taken or banned is gone for both, so you draft your deck and deny theirs at the same time.',
+      rules: ['Shared, visible pool of 24 cards (3 per role). Each side bans 1.', 'Snake order: you, AI, AI, you, you, AI … (16 picks).', 'Both decks at your average card level; no Evolutions. Then a normal battle.'],
+      win: 'Normal battle rules.', loss: 'Normal battle rules.', random: 'The 24-card pool.', fixed: 'Pick order, ban count and the battle rules.',
+      rewards: { ...STD_REWARDS, win: 120 },
+      build(c) {
+        const pool = Array.isArray(c.pool) && c.pool.length === MEGA_POOL ? c.pool : megaPool(c.seed);
+        const done = megaFinish(pool, c.draft).state;
+        return { rules: { evo: { disabled: true } }, decks: { A: entries(done.A, c.level), B: entries(done.B, c.level) }, pool };
+      },
+    },
+    {
+      id: 'classic', name: 'Classic Decks', icon: '📜', art: 'ladder', category: 'Deck building', difficulty: 2, deck: 'preset',
+      modes: ['ai', 'pvp'], schedule: 'library',
+      tagline: 'Pilot a famous archetype. The full deck is shown first.',
+      desc: 'Pick one of seven fixed archetype decks (beatdown, siege, bait, cycle, bridge spam, control, air) and play it against a different archetype. Decks are never changed: what you see is exactly what you play. A good way to learn how each style wants to be played.',
+      rules: ['Choose an archetype; your opponent gets a different one (shown at the start).', 'Both decks at your average card level; no Evolutions.', 'Normal battle rules. Your own decks are not touched.'],
+      win: 'Normal battle rules.', loss: 'Normal battle rules.', random: 'Which archetype the opponent gets.', fixed: 'Every deck\'s cards.',
+      tiers: PRESET_DECKS.map((d) => ({ id: d.id, name: d.name, blurb: d.blurb, unlock: null })),
+      rewards: STD_REWARDS,
+      build(c) {
+        const mine = PRESET_MAP[c.tier] || PRESET_DECKS[0];
+        const others = PRESET_DECKS.filter((d) => d.id !== mine.id);
+        const theirs = others[Math.floor(rng(c.seed)() * others.length)];
+        return { rules: { evo: { disabled: true } }, decks: { A: entries(mine.cards, c.level), B: entries(theirs.cards, c.level) }, opponentPreset: theirs.id };
+      },
+    },
+    {
+      id: 'economy', name: 'Elixir Economy', icon: '🧮', art: 'elixir', category: 'Training', difficulty: 3, deck: 'own',
+      modes: ['ai'], schedule: 'library', scoreLabel: 'Stars',
+      tagline: 'A fixed budget, almost no regeneration. Defend efficiently.',
+      desc: 'Defensive puzzles: you start with a set elixir budget and regenerate at only 0.1×. A scripted attack comes in; stop it. Afterwards you see how much you spent against the par (one efficient answer the designer found, shown after the attempt). ★ survive · ★★ no tower lost · ★★★ spent no more than par.',
+      rules: ['Start with the scenario\'s budget; elixir regenerates at 0.1× (about 1 per 28 s).', 'No enemy towers and no enemy cards: only the scripted attack.', 'Clear every attacker to win; lose your King Tower and the scenario fails.'],
+      win: 'Every attacker defeated.', loss: 'Your King Tower falls (or 1:30 runs out with attackers alive).', random: null, fixed: 'Everything.', scripted: true,
+      tiers: ECONOMY.map((e) => ({ id: e.id, name: e.name, blurb: `Budget ${e.budget} · par ${e.par}`, unlock: null })),
+      rewards: { play: 15, win: 60, first: { gold: 150 }, milestones: [{ wins: 4, gold: 200 }] },
+      build(c) {
+        const sc = ECONOMY.find((e) => e.id === c.tier) || ECONOMY[0];
+        const L = clamp(c.level, 1, Sim.MAX_LEVEL);
+        return { rules: { noTowers: ['B'], guard: true, timeout: 'defend', regulation: 90, overtime: 0, startElixir: sc.budget, maxElixir: Math.max(10, sc.budget), elixirPhases: [{ at: 0, mult: 0.1 }], waves: sc.waves.map((w) => ({ at: w.at, units: w.units.map((u) => ({ ...u, level: L })) })) }, scripted: true };
+      },
+      score(r) {
+        if (r.result !== 'win') return 0;
+        const sc = ECONOMY.find((e) => e.id === r.tier) || ECONOMY[0];
+        return 1 + (r.towersLost === 0 ? 1 : 0) + (r.towersLost === 0 && (r.elixirSpent || 0) <= sc.par ? 1 : 0);
+      },
+    },
+    {
+      id: 'custom', name: 'Custom Match', icon: '🛠️', art: 'ladder', category: 'Custom', difficulty: 1, deck: 'own',
+      modes: ['ai', 'pvp'], schedule: 'library', custom: true,
+      tagline: 'Set your own rules: elixir, clock, levels, objective.',
+      desc: 'A friendly match with the rules you choose: elixir speed (or infinite), clock and overtime, a standard card level, tower health, Rage, a unit cap, sudden death or an objective (Touchdown, Capture, Payload, Treasure). Save setups as presets and replay them exactly. No rewards, records or trophies.',
+      rules: ['Every setting is shown before the match and applies to both sides equally.', 'Friendly: no gold, trophies, ranked rating or event records.', 'Your saved presets are kept in this browser.'],
+      win: 'As configured.', loss: 'As configured.', random: null, fixed: 'Your settings.', rewards: { play: 0, win: 0, first: { gold: 0 } },
+      build(c) { return { rules: customRules(c.custom) }; },
+    },
+    {
+      id: 'standard', name: 'Standard Battle', icon: '⚔️', art: 'ladder', category: 'Competitive', difficulty: 2, deck: 'own',
+      modes: ['ai', 'pvp', 'online'], schedule: 'library', hidden: true,
+      tagline: 'The normal rules, used by Ranked, challenges, Duel, tournaments and clan war.',
+      desc: 'Exactly the normal battle rules. Other modes (Ranked, challenge runs, Duel, tournaments, clan war) play their matches on it and pay through their own progress.',
+      rules: ['Normal battle rules.'], win: 'Normal battle rules.', loss: 'Normal battle rules.', random: null, fixed: 'Everything.',
+      rewards: STD_REWARDS,
+      build() { return { rules: {} }; },
+    },
+    {
+      id: 'boat', name: 'Boat Battle', icon: '⛵', art: 'fortress', category: 'Clan war', difficulty: 4, deck: 'own',
+      modes: ['ai'], schedule: 'library', hidden: true, scripted: true,
+      tagline: 'Attack a rival clan\'s fortified boat.',
+      desc: 'The rival clan\'s boat never plays cards. It is defended by its towers and permanent defences laid out by its captain. You have 2:30 to break as much as you can; every tower you destroy earns clan medals.',
+      rules: ['The boat\'s layout is fixed for the war week (same every attack).', 'You: 2:30, 1.5× elixir, start with 7. The boat plays no cards.', 'Medals per tower destroyed; the King Tower ends the attack.'],
+      win: 'Destroy the King Tower.', loss: 'Time runs out first (towers you destroyed still count).', random: null, fixed: 'The layout.', scripted: true,
+      rewards: { play: 0, win: 0, first: { gold: 0 } },
+      build(c) {
+        const L = clamp(c.level, 1, Sim.MAX_LEVEL);
+        const layout = Array.isArray(c.boat) ? c.boat : [];
+        return { rules: { defenses: layout.map((d) => ({ ...d, side: 'B', level: L })), playLimit: { A: 0, B: 0 }, regulation: 150, overtime: 0, timeout: 'defend', startElixir: 7, elixirPhases: [{ at: 0, mult: 1.5 }] }, scripted: true };
+      },
     },
   ];
   const EVENT_MAP = Object.fromEntries(EVENTS.map((e) => [e.id, e]));
@@ -975,13 +1301,19 @@
   function buildMatch(eventId, c) {
     const ev = EVENT_MAP[eventId];
     if (!ev) throw new Error(`Unknown event: ${eventId}`);
-    const ctx = { seed: (c && c.seed) >>> 0 || 1, tier: c && c.tier, picks: c && c.picks, rounds: c && Array.isArray(c.rounds) && c.rounds.length === 8 ? c.rounds : null, hasEvo: !!(c && c.hasEvo), week: weekOf((c && c.now) || Date.now()), level: clamp(Math.round(Number(c && c.level) || EVENT_LEVEL), 1, 14) };
+    const ctx = { seed: (c && c.seed) >>> 0 || 1, tier: c && c.tier, picks: c && c.picks, rounds: c && Array.isArray(c.rounds) && c.rounds.length === 8 ? c.rounds : null, hasEvo: !!(c && c.hasEvo), week: weekOf((c && c.now) || Date.now()), level: clamp(Math.round(Number(c && c.level) || EVENT_LEVEL), 1, Sim.MAX_LEVEL),
+      draft: c && c.draft, pool: c && c.pool, custom: c && c.custom, boat: c && c.boat, partner: c && c.partner, foe2: c && c.foe2 };
     if (ev.tiers && !ev.tiers.some((t) => t.id === ctx.tier)) ctx.tier = ev.tiers[0].id;
     const built = ev.build(ctx);
     const tierName = ev.tiers ? ev.tiers.find((t) => t.id === ctx.tier).name : null;
-    const rules = Sim.normalizeRules({ ...built.rules, eventId, label: tierName && ev.id !== 'chaos' ? `${ev.name} · ${tierName}` : tierName || ev.name });
+    // Overrides from a mode that plays on this event (Ranked's standard level, a tournament's rules).
+    // Only rule keys the engine knows; the event's own objective rules can't be switched off this way.
+    const ov = c && c.overrides && typeof c.overrides === 'object' ? c.overrides : {};
+    const safe = {};
+    ['cardLevel', 'towerLevel', 'regulation', 'overtime', 'startElixir', 'elixirPhases', 'overtimeMult'].forEach((k) => { if (ov[k] != null) safe[k] = ov[k]; });
+    const rules = Sim.normalizeRules({ ...built.rules, ...safe, eventId, label: tierName && ev.id !== 'chaos' ? `${ev.name} · ${tierName}` : tierName || ev.name });
     const decks = built.decks || { A: (c && c.decks && c.decks.A) || null, B: (c && c.decks && c.decks.B) || null };
-    return { eventId, tier: ev.tiers ? ctx.tier : null, rules, decks, scripted: !!built.scripted, law: built.law || null, rounds: built.rounds || null };
+    return { eventId, tier: ev.tiers ? ctx.tier : null, rules, decks, scripted: !!built.scripted, law: built.law || null, rounds: built.rounds || null, pool: built.pool || null, opponentPreset: built.opponentPreset || null };
   }
 
   /** How an event (and tier) gets its decks: 'own' | 'draft' | 'mirror' | 'roulette'. A tier can override the event. */
@@ -1019,7 +1351,7 @@
     const check = validateDeck(eventId, ids);
     if (check.ok) return { entries: list, loaner: false, problems: [] };
     const avg = list.length ? Math.round(list.reduce((s, e) => s + (Number(e && e.level) || 1), 0) / list.length) : EVENT_LEVEL;
-    return { entries: entries(loanerDeck(eventId, seed), clamp(avg, 1, 14)), loaner: true, problems: check.problems };
+    return { entries: entries(loanerDeck(eventId, seed), clamp(avg, 1, Sim.MAX_LEVEL)), loaner: true, problems: check.problems };
   }
 
   /** The AI's deck for an own-deck event: legal for the event's deck rules, otherwise an arena deck. */
@@ -1190,6 +1522,7 @@
     // local PvP (both sides on one device) is friendly: no records, unlocks, achievements or rewards
     if (r.void) { out.void = true; return out; }
     if (r.mode === 'pvp') { out.friendly = true; return out; }
+    if (ev.custom) { out.friendly = true; return out; } // Custom Match: friendly, never recorded
 
     const day = dayOf(now);
     if (P.daily.day !== day) P.daily = { day, wins: {}, plays: {} };
@@ -1219,7 +1552,9 @@
     // event gold for a rotating event played on a day it isn't featured (challenge rounds excepted)
     const featured = ev.schedule !== 'rotating' || !!r.challenge || rotation(now).daily.includes(ev.id);
     if (!featured) out.casual = true;
-    const paid = !r.abandoned && !r.noRewards && featured;
+    // Matches played for another mode (Ranked, runs, Duel, tournaments, clan war: r.meta) and Custom
+    // Matches pay nothing here: the mode pays through its own progress (shared/modes.js)
+    const paid = !r.abandoned && !r.noRewards && featured && !r.meta && !ev.custom;
     const give = (kind, amount, label) => { if (amount) out.rewards.push({ kind, amount, label }); };
     if (paid) {
       const mult = AI_GOLD[r.mode === 'online' ? 'online' : r.ai] || 1;
@@ -1291,7 +1626,7 @@
 
     // Achievements (each once)
     ACHIEVEMENTS.forEach((a) => {
-      if (P.achievements[a.id] || r.abandoned || r.noRewards || !a.check(r, P)) return;
+      if (P.achievements[a.id] || r.abandoned || r.noRewards || ev.custom || !a.check(r, P)) return;
       P.achievements[a.id] = now || 1;
       out.achievements.push(a);
       if (paid) give('gold', a.gold, `Achievement: ${a.name}`);
@@ -1313,6 +1648,8 @@
     EVENT_LEVEL, DAILY_WIN_CAP, DAILY_PLAY_CAP, DAY_MS,
     rng, validateDeck, loanerDeck, cardAllowed, draftRounds, draftDecks, buildChaosSchedule, survivalWaves,
     rotation, availability, dayOf, weekOf, weekStart, dailyFor,
+    DRAFT_ROLES, draftScore, tripleRounds, aiTriplePicks, tripleDeck, megaPool, megaState, megaFinish, aiMegaAction, MEGA_ORDER, MEGA_POOL,
+    PRESET_DECKS, PRESET_MAP, partnerDeck, ECONOMY, CUSTOM_DEFAULT, CUSTOM_OBJECTIVES, cleanCustom, customRules,
     buildMatch, legalDeckFor, aiDeckFor,
     freshProgress, normalizeProgress, tierUnlocked, challengeState, startChallenge,
     beginMatch, markEngaged, resolvePending, settleMatch, setTitle,
