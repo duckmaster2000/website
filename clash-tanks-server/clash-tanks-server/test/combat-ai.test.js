@@ -456,5 +456,6 @@ test('AI mistakes: off by default; at 1 every play is a legal slip (hesitation o
   }
   assert.ok(plays > 3, 'still plays');
   assert.equal(bad, 0, 'slips are always legal');
-  s.towers.filter((t) => t.owner === 'B').forEach((t) => assert.ok(t.hpMax <= Sim.towerStats(1, 1).kingHp + 1));
+  const dl = 1;
+  s.towers.filter((t) => t.owner === 'B').forEach((t) => assert.ok(t.hpMax <= Sim.towerStats(dl, dl).kingHp + 1));
 });
