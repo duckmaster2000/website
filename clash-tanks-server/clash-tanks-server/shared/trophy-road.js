@@ -68,6 +68,19 @@
     [6000, { type: 'wild', amount: 6 }],
   ];
 
+  // Cards added after the road was laid out (2026-11-20: the Champions and new-mechanic cards) get stops of their own at
+  // unused trophy counts, so no stop a player has already claimed changes. [trophies, cardId]
+  const CARD_STOPS = [
+    [2050, 'gearwright'], [2350, 'tideshaman'],
+    [2660, 'blinkduelist'], [3010, 'hivemother'],
+    [3360, 'stormcaller'], [3710, 'aegispaladin'],
+    [4080, 'ironmatron'],
+    [5110, 'chronosage'],
+    // ...and the new-mechanic cards
+    [850, 'twinriders'], [1200, 'harpoongunner'], [1620, 'slimecolossus'],
+    [2900, 'echofield'], [3100, 'ashbird'], [3460, 'bladedancer'],
+  ];
+
   // Emotes unlocked on the road (the rest come from achievements)
   const ROAD_EMOTES = { 0: 'heart', 3: 'thinking', 6: 'sleepy', 9: 'trophy' };
 
@@ -195,6 +208,7 @@
       });
     });
     EVO_STOPS.forEach(([at, reward]) => add(at, [reward]));
+    CARD_STOPS.forEach(([at, id]) => add(at, [{ type: 'card', id }]));
     out.sort((a, b) => a.trophies - b.trophies);
     return out;
   }
@@ -309,7 +323,7 @@
   }
 
   return {
-    MAX_TROPHIES, ARENAS, NEW_CARDS, ROAD_EMOTES, EVO_STOPS, AI_RULES, ONLINE_WIN, LOSS_BY_ARENA, MILESTONES, MILESTONE_MAP,
+    MAX_TROPHIES, ARENAS, NEW_CARDS, CARD_STOPS, ROAD_EMOTES, EVO_STOPS, AI_RULES, ONLINE_WIN, LOSS_BY_ARENA, MILESTONES, MILESTONE_MAP,
     arenaFor, nextArena, rankOf, lossFor, trophyChange,
     freshRoad, normalize, applyMatch, beginRanked, cancelPending, resolvePending,
     isClaimed, claimable, claim, unlockedThemes, activeTheme, cardArena,
