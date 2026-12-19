@@ -155,8 +155,10 @@ function deckOf(socketId, event) {
 }
 
 // Remember both decks a client sent (the normal one, and the C.H.A.O.S. one if it has built it)
-function storeDecks(socket, deck, chaosDeck) {
+function storeDecks(socket, deck, chaosDeck, towerTroop) {
+  // Hero flags ride on deck entries; normalizeDeck enforces the Evo/Hero/Wild slots and at most two Champions
   socket.data.deck = Sim.normalizeDeck(deck, Sim.EVO_RULES.slots.online);
+  socket.data.towerTroop = Sim.towerTroopOf(String(towerTroop || ''));
   const ids = Events.cleanChaosDeck(Array.isArray(chaosDeck) ? chaosDeck.map((e) => (typeof e === 'string' ? e : e && e.id)) : []);
   socket.data.chaosDeck = ids.length === Sim.MAX_DECK ? ids.map((id) => ({ id, level: Events.CHAOS_LEVEL })) : null;
 }
@@ -174,10 +176,15 @@ function matchInfo(room) {
 }
 
 // Build the match: a normal battle, or an event match configured entirely on the server
+function towersOf(room) {
+  const troop = (side) => io.sockets.sockets.get(room.sockets[side])?.data?.towerTroop || 'sentinel';
+  return { A: { troop: troop('A') }, B: { troop: troop('B') } };
+}
+
 function createRoomMatch(room, seed) {
   const decks = { A: deckOf(room.sockets.A, room.event), B: deckOf(room.sockets.B, room.event) };
   room.eventLaw = null;
-  if (!room.event) return Sim.createMatch({ seed, decks });
+  if (!room.event) return Sim.createMatch({ seed, decks, towers: towersOf(room) });
   const { eventId, tier } = room.event;
   // Own-deck events: a deck that breaks the event's deck rules is swapped for a legal loaner
   const legal = {};
@@ -191,7 +198,7 @@ function createRoomMatch(room, seed) {
   const hasEvo = all.some((e) => e.evo);
   const cfg = Events.buildMatch(eventId, { seed, tier, decks: legal, hasEvo, level, now: Date.now() });
   room.eventLaw = cfg.law ? cfg.law.id : null;
-  return Sim.createMatch({ seed, rules: cfg.rules, decks: cfg.decks });
+  return Sim.createMatch({ seed, rules: cfg.rules, decks: cfg.decks, towers: towersOf(room) });
 }
 
 function startRoom(room) {
@@ -267,10 +274,10 @@ function leaveCurrentRoom(socket) {
 io.on('connection', socket => {
   console.log(`connect  ${socket.id}`);
 
-  socket.on('create_room', ({ deck, chaosDeck, eventId, tier } = {}) => {
+  socket.on('create_room', ({ deck, chaosDeck, eventId, tier, towerTroop } = {}) => {
     const req = eventRequest(eventId, tier);
     if (req.error) { socket.emit('room_error', { msg: req.error }); return; }
-    storeDecks(socket, deck, chaosDeck);
+    storeDecks(socket, deck, chaosDeck, towerTroop);
     removeFromMatchQueue(socket.id);
     leaveCurrentRoom(socket);
     const code = generateCode();
@@ -292,12 +299,12 @@ io.on('connection', socket => {
     console.log(`Room ${code} created by ${socket.id}`);
   });
 
-  socket.on('join_room', ({ code, deck, chaosDeck } = {}) => {
+  socket.on('join_room', ({ code, deck, chaosDeck, towerTroop } = {}) => {
     const upper = String(code || '').toUpperCase().trim();
     const room = rooms.get(upper);
     if (!room) { socket.emit('room_error', { msg: 'Room not found. Check your code.' }); return; }
     if (room.players.length >= 2) { socket.emit('room_error', { msg: 'Room is full.' }); return; }
-    storeDecks(socket, deck, chaosDeck);
+    storeDecks(socket, deck, chaosDeck, towerTroop);
     leaveCurrentRoom(socket);
     room.players.push(socket.id);
     room.sockets.B = socket.id;
@@ -319,6 +326,17 @@ io.on('connection', socket => {
     // Sim.deploy checks the card is in hand, elixir, and that the spot is a legal deploy zone
     const result = Sim.deploy(room.state, side, String(cardId), Number(x), Number(y));
     if (!result.ok) socket.emit('deploy_rejected', { reason: result.reason });
+  });
+
+  // Hero / Champion ability: the engine checks owner, a living unit, uses, recharge, the ability's
+  // own conditions and elixir before anything happens
+  socket.on('activate', ({ actId } = {}) => {
+    const code = socketRoom.get(socket.id);
+    const room = code && rooms.get(code);
+    if (!room || !room.state || !room.state.running) return;
+    const side = room.sockets.A === socket.id ? 'A' : 'B';
+    const res = Sim.activate(room.state, side, String(actId || ''));
+    if (!res.ok) socket.emit('activate_rejected', { reason: res.reason });
   });
 
   // C.H.A.O.S.: a player picks one of their two upgrade offers. The engine checks that a choice is
@@ -359,10 +377,10 @@ io.on('connection', socket => {
     }
   });
 
-  socket.on('join_queue', ({ deck, chaosDeck, eventId, tier } = {}) => {
+  socket.on('join_queue', ({ deck, chaosDeck, eventId, tier, towerTroop } = {}) => {
     const req = eventRequest(eventId, tier);
     if (req.error) { socket.emit('queue_error', { msg: req.error }); return; }
-    storeDecks(socket, deck, chaosDeck);
+    storeDecks(socket, deck, chaosDeck, towerTroop);
     leaveCurrentRoom(socket);
     const key = queueKey(req.event);
     addToMatchQueue(socket.id, key);

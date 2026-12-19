@@ -62,71 +62,71 @@
   const ab = (name, minLevel, minMastery, dmgBoost, hpBoost) => ({ name, minLevel, minMastery, dmgBoost, hpBoost });
 
   const ARCHETYPES = [
-    { slug: 'scout', name: 'Scout', icon: '🏎️', rarity: 'common', cost: 2, role: 'raider', hp: 248, dmg: 47, cd: 1.0, range: 2.5, speed: 2.0, targets: 'buildings', proj: 'slug', radius: 0.45, deployCd: 1.0,
+    { slug: 'scout', name: 'Scout', icon: '🏎️', rarity: 'common', cost: 2, role: 'raider', hp: 336, dmg: 64, cd: 1.0, range: 2.5, speed: 2.0, targets: 'buildings', proj: 'slug', radius: 0.45, deployCd: 1.0,
       ability: ab('Turbo Drive', 5, 10, 1.08, 1.07) },
-    { slug: 'brawler', name: 'Brawler', icon: '🚛', rarity: 'common', cost: 4, role: 'tank', hp: 650, dmg: 75, cd: 1.2, range: 0.6, speed: 1.0, targets: 'ground', proj: 'melee', radius: 0.6, deployCd: 1.15,
+    { slug: 'brawler', name: 'Brawler', icon: '🚛', rarity: 'common', cost: 4, role: 'tank', hp: 694, dmg: 80, cd: 1.2, range: 0.6, speed: 1.0, targets: 'ground', proj: 'melee', radius: 0.6, deployCd: 1.15,
       ability: ab('Iron Shell', 6, 12, 1.05, 1.12) },
-    { slug: 'siege', name: 'Siege', icon: '🛞', rarity: 'rare', cost: 6, role: 'siege tank', hp: 1300, dmg: 105, cd: 1.7, range: 5.0, speed: 0.75, targets: 'buildings', proj: 'shell', radius: 0.7, deployCd: 1.45,
+    { slug: 'siege', name: 'Siege', icon: '🛞', rarity: 'rare', cost: 6, role: 'siege tank', hp: 1198, dmg: 97, cd: 1.7, range: 5.0, speed: 0.75, targets: 'buildings', proj: 'shell', radius: 0.7, deployCd: 1.45,
       ability: ab('Heavy Payload', 6, 12, 1.14, 1.05) },
-    { slug: 'guardian', name: 'Guardian', icon: '🛡️', rarity: 'rare', cost: 5, role: 'shield support', hp: 875, dmg: 48, cd: 1.2, range: 0.8, speed: 0.9, targets: 'ground', proj: 'melee', radius: 0.65, special: 'aura', deployCd: 1.25,
+    { slug: 'guardian', name: 'Guardian', icon: '🛡️', rarity: 'rare', cost: 5, role: 'shield support', hp: 857, dmg: 47, cd: 1.2, range: 0.8, speed: 0.9, targets: 'ground', proj: 'melee', radius: 0.65, special: 'aura', deployCd: 1.25,
       ability: ab('Forcefield', 5, 10, 1.07, 1.14) },
-    { slug: 'voltbug', name: 'Volt Bug', icon: '⚡', rarity: 'common', cost: 3, role: 'chain zapper', hp: 240, dmg: 35, cd: 1.2, range: 4.5, speed: 1.25, targets: 'any', proj: 'spark', radius: 0.45, special: 'chain', deployCd: 1.0,
+    { slug: 'voltbug', name: 'Volt Bug', icon: '⚡', rarity: 'common', cost: 3, role: 'chain zapper', hp: 256, dmg: 37, cd: 1.2, range: 4.5, speed: 1.25, targets: 'any', proj: 'spark', radius: 0.45, special: 'chain', deployCd: 1.0,
       ability: ab('Static Burst', 5, 10, 1.12, 1.05) },
     { slug: 'flarepod', name: 'Flare Pod', icon: '🔥', rarity: 'epic', cost: 4, role: 'splash caster', hp: 215, dmg: 55, cd: 1.4, range: 5.0, speed: 1.0, targets: 'any', proj: 'flare', splash: 1.3, radius: 0.45, deployCd: 1.2,
       ability: ab('Inferno Surge', 6, 12, 1.12, 1.07) },
-    { slug: 'drillcat', name: 'Drill Cat', icon: '🚜', rarity: 'rare', cost: 4, role: 'tank killer', hp: 401, dmg: 189, cd: 1.6, range: 0.5, speed: 1.5, targets: 'ground', proj: 'melee', radius: 0.5, structureMult: 1.25, deployCd: 1.15,
+    { slug: 'drillcat', name: 'Drill Cat', icon: '🚜', rarity: 'rare', cost: 4, role: 'tank killer', hp: 384, dmg: 181, cd: 1.6, range: 0.5, speed: 1.5, targets: 'ground', proj: 'melee', radius: 0.5, structureMult: 1.25, deployCd: 1.15,
       ability: ab('Diamond Drill', 6, 12, 1.14, 1.06) },
-    { slug: 'raylance', name: 'Ray Lance', icon: '💠', rarity: 'legendary', cost: 5, role: 'sniper', hp: 228, dmg: 60, cd: 1.0, range: 6.5, speed: 1.0, targets: 'any', proj: 'beam', radius: 0.45, deployCd: 1.35,
+    { slug: 'raylance', name: 'Ray Lance', icon: '💠', rarity: 'legendary', cost: 5, role: 'sniper', hp: 217, dmg: 57, cd: 1.0, range: 6.5, speed: 1.0, targets: 'any', proj: 'beam', radius: 0.45, deployCd: 1.35,
       ability: ab('Overcharge', 7, 15, 1.16, 1.05) },
-    { slug: 'mortarfox', name: 'Mortar Fox', icon: '🧨', rarity: 'epic', cost: 6, role: 'artillery', hp: 330, dmg: 110, cd: 2.6, range: 6.5, minRange: 2.5, speed: 0.75, targets: 'ground', proj: 'mortar', splash: 1.5, radius: 0.55, deployCd: 1.65,
+    { slug: 'mortarfox', name: 'Mortar Fox', icon: '🧨', rarity: 'epic', cost: 6, role: 'artillery', hp: 387, dmg: 129, cd: 2.6, range: 6.5, minRange: 2.5, speed: 0.75, targets: 'ground', proj: 'mortar', splash: 1.5, radius: 0.55, deployCd: 1.65,
       ability: ab('Barrage Mode', 7, 15, 1.14, 1.07) },
-    { slug: 'ramhog', name: 'Ram Hog', icon: '🐗', rarity: 'rare', cost: 5, role: 'river-jumping charger', hp: 560, dmg: 105, cd: 1.6, range: 0.5, speed: 2.0, targets: 'buildings', proj: 'melee', radius: 0.55, special: 'jump charge', deployCd: 1.18,
+    { slug: 'ramhog', name: 'Ram Hog', icon: '🐗', rarity: 'rare', cost: 5, role: 'river-jumping charger', hp: 636, dmg: 119, cd: 1.6, range: 0.5, speed: 2.0, targets: 'buildings', proj: 'melee', radius: 0.55, special: 'jump charge', deployCd: 1.18,
       ability: ab('Rampage', 7, 15, 1.16, 1.08) },
     // ── Swarms ──
-    { slug: 'junkpack', name: 'Junk Pack', icon: '🔧', rarity: 'common', cost: 3, role: 'melee swarm', count: 3, hp: 184, dmg: 48, cd: 1.3, range: 0.5, speed: 1.0, targets: 'ground', proj: 'melee', radius: 0.42, deployCd: 1.1,
+    { slug: 'junkpack', name: 'Junk Pack', icon: '🔧', rarity: 'common', cost: 3, role: 'melee swarm', count: 3, hp: 175, dmg: 46, cd: 1.3, range: 0.5, speed: 1.0, targets: 'ground', proj: 'melee', radius: 0.42, deployCd: 1.1,
       ability: ab('Mob Rush', 5, 10, 1.1, 1.08) },
     { slug: 'bugsquad', name: 'Bug Squad', icon: '🐛', rarity: 'rare', cost: 4, role: 'ranged swarm', count: 4, hp: 95, dmg: 32, cd: 1.2, range: 4.0, speed: 1.5, targets: 'any', proj: 'spark', radius: 0.35, deployCd: 1.2,
       ability: ab('Hive Mind', 6, 12, 1.12, 1.1) },
     { slug: 'mechmice', name: 'Mech Mice', icon: '🐭', rarity: 'common', cost: 2, role: 'cycle swarm', count: 2, hp: 110, dmg: 45, cd: 1.0, range: 0.4, speed: 2.0, targets: 'ground', proj: 'melee', radius: 0.35, deployCd: 0.95,
       ability: ab('Scuttle', 5, 10, 1.08, 1.1) },
-    { slug: 'goblinbikers', name: 'Goblin Bikers', icon: '🏍️', rarity: 'epic', cost: 5, role: 'tower rushers', count: 5, hp: 152, dmg: 46, cd: 1.1, range: 0.5, speed: 2.0, targets: 'buildings', proj: 'melee', radius: 0.38, deployCd: 1.3,
+    { slug: 'goblinbikers', name: 'Goblin Bikers', icon: '🏍️', rarity: 'epic', cost: 5, role: 'tower rushers', count: 5, hp: 163, dmg: 49, cd: 1.1, range: 0.5, speed: 2.0, targets: 'buildings', proj: 'melee', radius: 0.38, deployCd: 1.3,
       ability: ab('Turbo Gang', 7, 15, 1.12, 1.1) },
-    { slug: 'nanodrones', name: 'Nano Drones', icon: '🤖', rarity: 'rare', cost: 4, role: 'air swarm', count: 3, air: true, hp: 122, dmg: 34, cd: 1.0, range: 2.0, speed: 1.5, targets: 'any', proj: 'spark', radius: 0.4, deployCd: 1.2,
+    { slug: 'nanodrones', name: 'Nano Drones', icon: '🤖', rarity: 'rare', cost: 4, role: 'air swarm', count: 3, air: true, hp: 131, dmg: 36, cd: 1.0, range: 2.0, speed: 1.5, targets: 'any', proj: 'spark', radius: 0.4, deployCd: 1.2,
       ability: ab('Network Link', 6, 12, 1.1, 1.08) },
-    { slug: 'bombbeetles', name: 'Bomb Beetles', icon: '💣', rarity: 'legendary', cost: 5, role: 'kamikaze splash', count: 6, hp: 145, dmg: 81, cd: 1.0, range: 1.6, speed: 2.0, targets: 'any', proj: 'melee', splash: 1.5, radius: 0.35, special: 'kamikaze', deployCd: 1.5,
+    { slug: 'bombbeetles', name: 'Bomb Beetles', icon: '💣', rarity: 'legendary', cost: 5, role: 'kamikaze splash', count: 6, hp: 177, dmg: 99, cd: 1.0, range: 1.6, speed: 2.0, targets: 'any', proj: 'melee', splash: 1.5, radius: 0.35, special: 'kamikaze', deployCd: 1.5,
       ability: ab('Chain Detonation', 7, 15, 1.16, 1.08) },
-    { slug: 'antmarch', name: 'Ant March', icon: '🐜', rarity: 'common', cost: 2, role: 'cheap swarm', count: 3, hp: 70, dmg: 44, cd: 1.0, range: 0.4, speed: 1.5, targets: 'ground', proj: 'melee', radius: 0.3, deployCd: 0.9,
+    { slug: 'antmarch', name: 'Ant March', icon: '🐜', rarity: 'common', cost: 2, role: 'cheap swarm', count: 3, hp: 76, dmg: 47, cd: 1.0, range: 0.4, speed: 1.5, targets: 'ground', proj: 'melee', radius: 0.3, deployCd: 0.9,
       ability: ab('Column Charge', 5, 10, 1.08, 1.1) },
-    { slug: 'crickethop', name: 'Cricket Hop', icon: '🦗', rarity: 'common', cost: 2, role: 'river jumpers', count: 2, hp: 130, dmg: 50, cd: 1.0, range: 0.5, speed: 2.0, targets: 'ground', proj: 'melee', radius: 0.38, special: 'jump', deployCd: 0.95,
+    { slug: 'crickethop', name: 'Cricket Hop', icon: '🦗', rarity: 'common', cost: 2, role: 'river jumpers', count: 2, hp: 109, dmg: 42, cd: 1.0, range: 0.5, speed: 2.0, targets: 'ground', proj: 'melee', radius: 0.38, special: 'jump', deployCd: 0.95,
       ability: ab('Leap Spring', 5, 10, 1.09, 1.09) },
-    { slug: 'beeblitz', name: 'Bee Blitz', icon: '🐝', rarity: 'common', cost: 3, role: 'air swarm', count: 4, air: true, hp: 65, dmg: 30, cd: 1.1, range: 0.6, speed: 2.0, targets: 'any', proj: 'melee', radius: 0.32, deployCd: 1.0,
+    { slug: 'beeblitz', name: 'Bee Blitz', icon: '🐝', rarity: 'common', cost: 3, role: 'air swarm', count: 4, air: true, hp: 78, dmg: 36, cd: 1.1, range: 0.6, speed: 2.0, targets: 'any', proj: 'melee', radius: 0.32, deployCd: 1.0,
       ability: ab('Sting Flurry', 5, 10, 1.1, 1.07) },
-    { slug: 'scrapbots', name: 'Scrap Bots', icon: '🪲', rarity: 'common', cost: 3, role: 'sturdy swarm', count: 3, hp: 199, dmg: 43, cd: 1.3, range: 0.5, speed: 0.9, targets: 'ground', proj: 'melee', radius: 0.42, deployCd: 1.1,
+    { slug: 'scrapbots', name: 'Scrap Bots', icon: '🪲', rarity: 'common', cost: 3, role: 'sturdy swarm', count: 3, hp: 209, dmg: 45, cd: 1.3, range: 0.5, speed: 0.9, targets: 'ground', proj: 'melee', radius: 0.42, deployCd: 1.1,
       ability: ab('Salvage Mode', 5, 10, 1.08, 1.12) },
     { slug: 'lizarddash', name: 'Lizard Dash', icon: '🦎', rarity: 'rare', cost: 3, role: 'fast swarm', count: 3, hp: 125, dmg: 40, cd: 1.0, range: 0.4, speed: 2.0, targets: 'ground', proj: 'melee', radius: 0.36, deployCd: 1.05,
       ability: ab('Cold Blooded', 6, 12, 1.12, 1.06) },
-    { slug: 'toadtroop', name: 'Toad Troop', icon: '🐸', rarity: 'rare', cost: 4, role: 'splash swarm', count: 3, hp: 155, dmg: 37, cd: 1.4, range: 4.0, speed: 1.0, targets: 'ground', proj: 'shell', splash: 1.0, radius: 0.4, deployCd: 1.2,
+    { slug: 'toadtroop', name: 'Toad Troop', icon: '🐸', rarity: 'rare', cost: 4, role: 'splash swarm', count: 3, hp: 144, dmg: 34, cd: 1.4, range: 4.0, speed: 1.0, targets: 'ground', proj: 'shell', splash: 1.0, radius: 0.4, deployCd: 1.2,
       ability: ab('Leapfrog Volley', 6, 12, 1.1, 1.1) },
-    { slug: 'wolfpack', name: 'Wolf Pack', icon: '🐺', rarity: 'rare', cost: 5, role: 'fast melee pack', count: 3, hp: 268, dmg: 64, cd: 1.2, range: 0.5, speed: 1.5, targets: 'ground', proj: 'melee', radius: 0.45, deployCd: 1.3,
+    { slug: 'wolfpack', name: 'Wolf Pack', icon: '🐺', rarity: 'rare', cost: 5, role: 'fast melee pack', count: 3, hp: 249, dmg: 60, cd: 1.2, range: 0.5, speed: 1.5, targets: 'ground', proj: 'melee', radius: 0.45, deployCd: 1.3,
       ability: ab('Pack Fury', 6, 12, 1.14, 1.08) },
-    { slug: 'zombiemob', name: 'Zombie Mob', icon: '🧟', rarity: 'rare', cost: 4, role: 'slow horde', count: 5, hp: 218, dmg: 38, cd: 1.4, range: 0.5, speed: 0.9, targets: 'ground', proj: 'melee', radius: 0.4, deployCd: 1.2,
+    { slug: 'zombiemob', name: 'Zombie Mob', icon: '🧟', rarity: 'rare', cost: 4, role: 'slow horde', count: 5, hp: 207, dmg: 36, cd: 1.4, range: 0.5, speed: 0.9, targets: 'ground', proj: 'melee', radius: 0.4, deployCd: 1.2,
       ability: ab('Reanimate', 6, 12, 1.07, 1.16) },
     { slug: 'hawkstrike', name: 'Hawk Strike', icon: '🦅', rarity: 'epic', cost: 4, role: 'air hunters', count: 3, air: true, hp: 140, dmg: 45, cd: 1.1, range: 0.7, speed: 2.0, targets: 'any', proj: 'melee', radius: 0.42, deployCd: 1.2,
       ability: ab('Talon Dive', 7, 15, 1.14, 1.08) },
-    { slug: 'crackergang', name: 'Cracker Gang', icon: '🎆', rarity: 'epic', cost: 5, role: 'ranged gang', count: 4, hp: 116, dmg: 42, cd: 1.4, range: 4.5, speed: 1.25, targets: 'any', proj: 'slug', radius: 0.38, deployCd: 1.3,
+    { slug: 'crackergang', name: 'Cracker Gang', icon: '🎆', rarity: 'epic', cost: 5, role: 'ranged gang', count: 4, hp: 103, dmg: 37, cd: 1.4, range: 4.5, speed: 1.25, targets: 'any', proj: 'slug', radius: 0.38, deployCd: 1.3,
       ability: ab('Flashbang', 7, 15, 1.12, 1.1) },
-    { slug: 'flybombers', name: 'Fly Bombers', icon: '🪰', rarity: 'epic', cost: 5, role: 'air tower bombers', count: 5, air: true, hp: 165, dmg: 59, cd: 1.7, range: 0.4, speed: 1.25, targets: 'buildings', proj: 'melee', splash: 1.0, radius: 0.42, special: 'deathBomb', deployCd: 1.3,
+    { slug: 'flybombers', name: 'Fly Bombers', icon: '🪰', rarity: 'epic', cost: 5, role: 'air tower bombers', count: 5, air: true, hp: 180, dmg: 65, cd: 1.7, range: 0.4, speed: 1.25, targets: 'buildings', proj: 'melee', splash: 1.0, radius: 0.42, special: 'deathBomb', deployCd: 1.3,
       ability: ab('Kamikaze Drop', 7, 15, 1.14, 1.06) },
-    { slug: 'rabbitrush', name: 'Rabbit Rush', icon: '🐇', rarity: 'epic', cost: 5, role: 'burrowing rushers', count: 5, hp: 156, dmg: 44, cd: 1.0, range: 0.5, speed: 2.0, targets: 'buildings', proj: 'melee', radius: 0.36, special: 'jump', deployCd: 1.25,
+    { slug: 'rabbitrush', name: 'Rabbit Rush', icon: '🐇', rarity: 'epic', cost: 5, role: 'burrowing rushers', count: 5, hp: 166, dmg: 47, cd: 1.0, range: 0.5, speed: 2.0, targets: 'buildings', proj: 'melee', radius: 0.36, special: 'jump', deployCd: 1.25,
       ability: ab('Burrow Blitz', 7, 15, 1.12, 1.1) },
-    { slug: 'ufofleet', name: 'UFO Fleet', icon: '🛸', rarity: 'legendary', cost: 6, role: 'air siege', count: 4, air: true, hp: 260, dmg: 48, cd: 1.5, range: 4.0, speed: 1.0, targets: 'buildings', proj: 'beam', radius: 0.45, deployCd: 1.5,
+    { slug: 'ufofleet', name: 'UFO Fleet', icon: '🛸', rarity: 'legendary', cost: 6, role: 'air siege', count: 4, air: true, hp: 273, dmg: 50, cd: 1.5, range: 4.0, speed: 1.0, targets: 'buildings', proj: 'beam', radius: 0.45, deployCd: 1.5,
       ability: ab('Abduction Ray', 7, 15, 1.16, 1.06) },
-    { slug: 'dustdevils', name: 'Dust Devils', icon: '🌪️', rarity: 'legendary', cost: 6, role: 'spinning splash', count: 3, hp: 359, dmg: 80, cd: 1.5, range: 0.6, speed: 1.0, targets: 'ground', proj: 'melee', splash: 1.4, radius: 0.45, special: 'spin', deployCd: 1.45,
+    { slug: 'dustdevils', name: 'Dust Devils', icon: '🌪️', rarity: 'legendary', cost: 6, role: 'spinning splash', count: 3, hp: 355, dmg: 79, cd: 1.5, range: 0.6, speed: 1.0, targets: 'ground', proj: 'melee', splash: 1.4, radius: 0.45, special: 'spin', deployCd: 1.45,
       ability: ab('Vortex Spin', 7, 15, 1.14, 1.1) },
-    { slug: 'makoswarm', name: 'Mako Swarm', icon: '🦈', rarity: 'legendary', cost: 7, role: 'heavy horde', count: 6, hp: 238, dmg: 64, cd: 1.4, range: 0.5, speed: 1.0, targets: 'ground', proj: 'melee', radius: 0.45, deployCd: 1.6,
+    { slug: 'makoswarm', name: 'Mako Swarm', icon: '🦈', rarity: 'legendary', cost: 7, role: 'heavy horde', count: 6, hp: 261, dmg: 70, cd: 1.4, range: 0.5, speed: 1.0, targets: 'ground', proj: 'melee', radius: 0.45, deployCd: 1.6,
       ability: ab('Feeding Frenzy', 7, 15, 1.18, 1.1) },
     // ── Buildings ──
-    { slug: 'boltturret', name: 'Bolt Turret', icon: '🏯', rarity: 'common', cost: 4, role: 'defensive building', building: true, lifetime: 30, hp: 924, dmg: 60, cd: 0.9, range: 5.5, speed: 0, targets: 'ground', proj: 'bolt', radius: 0.95, deployCd: 1.2,
+    { slug: 'boltturret', name: 'Bolt Turret', icon: '🏯', rarity: 'common', cost: 4, role: 'defensive building', building: true, lifetime: 30, hp: 881, dmg: 57, cd: 0.9, range: 5.5, speed: 0, targets: 'ground', proj: 'bolt', radius: 0.95, deployCd: 1.2,
       ability: ab('Overclock', 5, 10, 1.1, 1.1) },
     // ── Spells: cast anywhere on the arena. Projectile spells fly from your king tower. ──
     // `splash` is the spell radius; crown towers take `towerMult` of the damage.
@@ -178,25 +178,25 @@
       ability: ab('Second Wave', 7, 15, 1.08, 1.08) },
 
     // Buildings
-    { slug: 'flaktower', name: 'Flak Tower', icon: '🎯', rarity: 'rare', cost: 4, role: 'anti-air building', building: true, lifetime: 35, hp: 950, dmg: 115, cd: 0.9, range: 6.5, speed: 0, targets: 'air', proj: 'flak', splash: 1.0, radius: 0.9, deployCd: 1.2, arena: 2,
+    { slug: 'flaktower', name: 'Flak Tower', icon: '🎯', rarity: 'rare', cost: 4, role: 'anti-air building', building: true, lifetime: 35, hp: 733, dmg: 89, cd: 0.9, range: 6.5, speed: 0, targets: 'air', proj: 'flak', splash: 1.0, radius: 0.9, deployCd: 1.2, arena: 2,
       desc: 'Shreds flying troops with splash flak. Cannot hit ground troops at all.',
       ability: ab('Proximity Fuse', 5, 10, 1.1, 1.1) },
-    { slug: 'infernospire', name: 'Inferno Spire', icon: '🌋', rarity: 'epic', cost: 5, role: 'tank-melting building', building: true, lifetime: 35, hp: 713, dmg: 11, cd: 0.4, range: 6.0, speed: 0, targets: 'any', proj: 'beam', radius: 0.9, deployCd: 1.3, arena: 5,
+    { slug: 'infernospire', name: 'Inferno Spire', icon: '🌋', rarity: 'epic', cost: 5, role: 'tank-melting building', building: true, lifetime: 35, hp: 559, dmg: 9, cd: 0.4, range: 6.0, speed: 0, targets: 'any', proj: 'beam', radius: 0.9, deployCd: 1.3, arena: 5,
       mech: { ramp: 4 },
       desc: 'Its beam heats up the longer it stays on one target, reaching 10× damage after 4 seconds. Stuns and target swaps reset it.',
       ability: ab('Superheat', 6, 12, 1.1, 1.1) },
-    { slug: 'mortarbunker', name: 'Mortar Bunker', icon: '💥', rarity: 'rare', cost: 4, role: 'long-range siege building', building: true, lifetime: 30, hp: 873, dmg: 117, cd: 4.5, range: 11.5, minRange: 3.5, speed: 0, targets: 'ground', proj: 'mortar', splash: 1.4, radius: 0.9, deployCd: 1.2, arena: 3,
+    { slug: 'mortarbunker', name: 'Mortar Bunker', icon: '💥', rarity: 'rare', cost: 4, role: 'long-range siege building', building: true, lifetime: 30, hp: 791, dmg: 106, cd: 4.5, range: 11.5, minRange: 3.5, speed: 0, targets: 'ground', proj: 'mortar', splash: 1.4, radius: 0.9, deployCd: 1.2, arena: 3,
       desc: 'Lobs slow splash shells 11.5 tiles. Placed near the river it can bombard an enemy tower, but it cannot hit anything close.',
       ability: ab('Heavy Shells', 6, 12, 1.1, 1.1) },
-    { slug: 'teslapit', name: 'Tesla Pit', icon: '🗼', rarity: 'epic', cost: 4, role: 'hidden defense', building: true, lifetime: 35, hp: 750, dmg: 85, cd: 1.1, range: 5.5, speed: 0, targets: 'any', proj: 'zap', radius: 0.85, deployCd: 1.2, arena: 6,
+    { slug: 'teslapit', name: 'Tesla Pit', icon: '🗼', rarity: 'epic', cost: 4, role: 'hidden defense', building: true, lifetime: 35, hp: 699, dmg: 79, cd: 1.1, range: 5.5, speed: 0, targets: 'any', proj: 'zap', radius: 0.85, deployCd: 1.2, arena: 6,
       mech: { hide: true },
       desc: 'Hides underground (untargetable except by spells) until an enemy comes in range, then pops up and zaps air and ground.',
       ability: ab('Overcharge Coil', 6, 12, 1.1, 1.1) },
-    { slug: 'dronehangar', name: 'Drone Hangar', icon: '🛩️', rarity: 'rare', cost: 5, role: 'air-spawning building', building: true, lifetime: 40, hp: 819, dmg: 0, cd: 1, range: 0, speed: 0, targets: 'none', proj: 'none', radius: 0.95, deployCd: 1.3, arena: 4,
+    { slug: 'dronehangar', name: 'Drone Hangar', icon: '🛩️', rarity: 'rare', cost: 5, role: 'air-spawning building', building: true, lifetime: 40, hp: 607, dmg: 0, cd: 1, range: 0, speed: 0, targets: 'none', proj: 'none', radius: 0.95, deployCd: 1.3, arena: 4,
       mech: { spawner: { card: 'hangardrone', every: 4.5, count: 1, onDeath: 1 } },
       desc: 'Launches a flying drone every 4.5 seconds, plus one more when destroyed.',
       ability: ab('Fast Assembly', 6, 12, 1.08, 1.1) },
-    { slug: 'bonecrypt', name: 'Bone Crypt', icon: '⚰️', rarity: 'common', cost: 3, role: 'distraction spawner', building: true, lifetime: 35, hp: 415, dmg: 0, cd: 1, range: 0, speed: 0, targets: 'none', proj: 'none', radius: 0.85, deployCd: 1.1, arena: 1,
+    { slug: 'bonecrypt', name: 'Bone Crypt', icon: '⚰️', rarity: 'common', cost: 3, role: 'distraction spawner', building: true, lifetime: 35, hp: 251, dmg: 0, cd: 1, range: 0, speed: 0, targets: 'none', proj: 'none', radius: 0.85, deployCd: 1.1, arena: 1,
       mech: { spawner: { card: 'cryptskel', every: 2.9, count: 1, onDeath: 3 } },
       desc: 'Raises a skeleton every 2.9 seconds and 3 more when destroyed. Cheap bait for tanks and win conditions.',
       ability: ab('Restless Dead', 5, 10, 1.08, 1.1) },
@@ -204,7 +204,7 @@
       mech: { elixir: { every: 9, amount: 1, onDeath: 1 } },
       desc: 'Pumps 1 elixir every 9 seconds (7 over its life) and 1 more when destroyed. Pays off only if it survives.',
       ability: ab('Pressure Valve', 7, 15, 1, 1.1) },
-    { slug: 'sirenbeacon', name: 'Siren Beacon', icon: '🚨', rarity: 'rare', cost: 3, role: 'taunt building', building: true, lifetime: 25, hp: 1980, dmg: 0, cd: 1, range: 0, speed: 0, targets: 'none', proj: 'none', radius: 0.9, deployCd: 1.1, arena: 4,
+    { slug: 'sirenbeacon', name: 'Siren Beacon', icon: '🚨', rarity: 'rare', cost: 3, role: 'taunt building', building: true, lifetime: 25, hp: 1690, dmg: 0, cd: 1, range: 0, speed: 0, targets: 'none', proj: 'none', radius: 0.9, deployCd: 1.1, arena: 4,
       mech: { taunt: 6.5 },
       desc: 'A loud, sturdy decoy. Enemy troops within 6.5 tiles drop what they are doing and attack it.',
       ability: ab('Louder Siren', 5, 10, 1, 1.12) },
@@ -214,7 +214,7 @@
       mech: { heal: { radius: 3.0, perSec: 26 } },
       desc: 'Heals nearby friendly troops by 26 HP per second while plinking at enemies.',
       ability: ab('Triage', 6, 12, 1.05, 1.1) },
-    { slug: 'rocktitan', name: 'Rock Titan', icon: '🗿', rarity: 'legendary', cost: 8, role: 'giant building-buster', hp: 1610, dmg: 70, cd: 1.5, range: 0.6, speed: 0.6, targets: 'buildings', proj: 'melee', radius: 0.9, deployCd: 1.8, arena: 8,
+    { slug: 'rocktitan', name: 'Rock Titan', icon: '🗿', rarity: 'legendary', cost: 8, role: 'giant building-buster', hp: 1084, dmg: 47, cd: 1.5, range: 0.6, speed: 0.6, targets: 'buildings', proj: 'melee', radius: 0.9, deployCd: 1.8, arena: 8,
       mech: { deathSpawn: { card: 'rockshard', count: 2 }, deathSplash: { radius: 2, dmg: 140 } },
       desc: 'Enormous and slow. Only attacks buildings. When it falls it shatters, damaging nearby enemies and splitting into 2 Rock Shards.',
       ability: ab('Bedrock', 7, 15, 1.06, 1.12) },
@@ -222,11 +222,11 @@
       mech: { chargeShot: true },
       desc: 'Charges a devastating splash blast every 5 seconds. Stuns and freezes reset its charge.',
       ability: ab('Capacitor Bank', 7, 15, 1.12, 1.06) },
-    { slug: 'shieldknight', name: 'Shield Knight', icon: '🤺', rarity: 'rare', cost: 4, role: 'shielded melee', hp: 533, dmg: 81, cd: 1.2, range: 0.6, speed: 1.0, targets: 'ground', proj: 'melee', radius: 0.55, deployCd: 1.2, arena: 2,
+    { slug: 'shieldknight', name: 'Shield Knight', icon: '🤺', rarity: 'rare', cost: 4, role: 'shielded melee', hp: 448, dmg: 69, cd: 1.2, range: 0.6, speed: 1.0, targets: 'ground', proj: 'melee', radius: 0.55, deployCd: 1.2, arena: 2,
       mech: { shield: 280 },
       desc: 'Carries a 280 HP shield that soaks damage first. Once the shield breaks, extra damage from that hit is lost.',
       ability: ab('Tower Shield', 6, 12, 1.05, 1.12) },
-    { slug: 'stormzeppelin', name: 'Storm Zeppelin', icon: '🎈', rarity: 'legendary', cost: 7, role: 'flying tank', air: true, hp: 1750, dmg: 40, cd: 1.3, range: 2.5, speed: 0.75, targets: 'buildings', proj: 'spark', radius: 0.85, deployCd: 1.7, arena: 7,
+    { slug: 'stormzeppelin', name: 'Storm Zeppelin', icon: '🎈', rarity: 'legendary', cost: 7, role: 'flying tank', air: true, hp: 1483, dmg: 34, cd: 1.3, range: 2.5, speed: 0.75, targets: 'buildings', proj: 'spark', radius: 0.85, deployCd: 1.7, arena: 7,
       mech: { deathSpawn: { card: 'stormsprite', count: 4 } },
       desc: 'A huge flying tank that heads for buildings. When it pops, 4 Storm Sprites burst out and attack everything.',
       ability: ab('Thunderhead', 7, 15, 1.06, 1.12) },
@@ -234,35 +234,35 @@
       mech: { slowOnHit: { mult: 0.7, dur: 1.5 } },
       desc: 'Ice shards splash air and ground and slow whatever they hit by 30% for 1.5 seconds.',
       ability: ab('Permafrost', 6, 12, 1.1, 1.06) },
-    { slug: 'phantomrider', name: 'Phantom Rider', icon: '👻', rarity: 'legendary', cost: 3, role: 'dashing assassin', hp: 340, dmg: 60, cd: 1.0, range: 0.5, speed: 1.5, targets: 'ground', proj: 'melee', radius: 0.45, deployCd: 1.0, arena: 6,
+    { slug: 'phantomrider', name: 'Phantom Rider', icon: '👻', rarity: 'legendary', cost: 3, role: 'dashing assassin', hp: 305, dmg: 54, cd: 1.0, range: 0.5, speed: 1.5, targets: 'ground', proj: 'melee', radius: 0.45, deployCd: 1.0, arena: 6,
       mech: { dash: { min: 2.5, max: 6, speed: 10, cd: 3.5 } },
       desc: 'Dashes at targets 2.5 to 6 tiles away, untouchable during the dash, and hits for double damage when it lands.',
       ability: ab('Shadow Step', 7, 15, 1.1, 1.08) },
-    { slug: 'flakgunner', name: 'Flak Gunner', icon: '🔭', rarity: 'common', cost: 3, role: 'anti-air troop', hp: 430, dmg: 105, cd: 0.9, range: 5.5, speed: 1.0, targets: 'air', proj: 'flak', splash: 0.8, radius: 0.45, deployCd: 1.0, arena: 1,
+    { slug: 'flakgunner', name: 'Flak Gunner', icon: '🔭', rarity: 'common', cost: 3, role: 'anti-air troop', hp: 390, dmg: 94, cd: 0.9, range: 5.5, speed: 1.0, targets: 'air', proj: 'flak', splash: 0.5, radius: 0.45, deployCd: 1.0, arena: 1,
       desc: 'Shoots only flying troops, with splash. Holds its ground when no air target is in sight.',
       ability: ab('Tracer Rounds', 5, 10, 1.1, 1.08) },
-    { slug: 'boomerang', name: 'Boomerang Bot', icon: '🪃', rarity: 'epic', cost: 5, role: 'piercing thrower', hp: 585, dmg: 56, cd: 2.4, range: 4.0, speed: 1.0, targets: 'ground', proj: 'blade', radius: 0.55, deployCd: 1.3, arena: 6,
+    { slug: 'boomerang', name: 'Boomerang Bot', icon: '🪃', rarity: 'epic', cost: 5, role: 'piercing thrower', hp: 577, dmg: 55, cd: 2.4, range: 4.0, speed: 1.0, targets: 'ground', proj: 'blade', radius: 0.55, deployCd: 1.3, arena: 6,
       mech: { pierce: 1.5 },
       desc: 'Throws a blade that flies through every ground enemy in a line and back again, hitting each one twice.',
       ability: ab('Razor Edge', 6, 12, 1.1, 1.08) },
-    { slug: 'moledriller', name: 'Mole Driller', icon: '🦫', rarity: 'epic', cost: 3, role: 'tunnelling raider', hp: 560, dmg: 80, cd: 1.2, range: 0.5, speed: 1.5, targets: 'ground', proj: 'melee', radius: 0.45, deployCd: 1.1, arena: 3,
+    { slug: 'moledriller', name: 'Mole Driller', icon: '🦫', rarity: 'epic', cost: 3, role: 'tunnelling raider', hp: 595, dmg: 85, cd: 1.2, range: 0.5, speed: 1.5, targets: 'ground', proj: 'melee', radius: 0.45, deployCd: 1.1, arena: 3,
       anywhere: true, crownMult: 0.35,
       desc: 'Can be deployed anywhere on the arena. Tunnels in (takes a little longer on the enemy side) and deals only 35% damage to crown towers.',
       ability: ab('Diamond Claws', 6, 12, 1.1, 1.08) },
-    { slug: 'sparkspirit', name: 'Spark Spirit', icon: '✨', rarity: 'common', cost: 1, role: 'stunning kamikaze', hp: 90, dmg: 55, cd: 1.0, range: 2.0, speed: 2.0, targets: 'any', proj: 'melee', radius: 0.35, special: 'kamikaze', deployCd: 0.8, arena: 1,
+    { slug: 'sparkspirit', name: 'Spark Spirit', icon: '✨', rarity: 'common', cost: 1, role: 'stunning kamikaze', hp: 95, dmg: 58, cd: 1.0, range: 2.0, speed: 2.0, targets: 'any', proj: 'melee', radius: 0.35, special: 'kamikaze', deployCd: 0.8, arena: 1,
       mech: { zap: { chain: 3, radius: 2.5, stun: 0.5 } },
       desc: 'Leaps onto an enemy, then arcs to up to 3 more nearby, stunning each for half a second.',
       ability: ab('Static Leap', 5, 10, 1.1, 1.1) },
     // Mechanics no other card has (2026-10-15): damage reflection, lifesteal, a hidden trap, a damage aura
-    { slug: 'thorngolem', name: 'Thorn Golem', icon: '🌵', rarity: 'epic', cost: 5, role: 'thorned tank', hp: 1300, dmg: 70, cd: 1.5, range: 0.6, speed: 0.75, targets: 'buildings', proj: 'melee', radius: 0.7, deployCd: 1.4, arena: 7,
+    { slug: 'thorngolem', name: 'Thorn Golem', icon: '🌵', rarity: 'epic', cost: 5, role: 'thorned tank', hp: 1376, dmg: 75, cd: 1.5, range: 0.6, speed: 0.75, targets: 'buildings', proj: 'melee', radius: 0.7, deployCd: 1.4, arena: 7,
       mech: { reflect: { pct: 0.35, cap: 60 } },
       desc: 'A slow tank that walks to buildings. Melee attackers take back 35% of every hit (up to 60 per hit). Ranged troops, spells and towers are not reflected.',
       ability: ab('Bramble Hide', 7, 15, 1.06, 1.1) },
-    { slug: 'siphonpriest', name: 'Siphon Priest', icon: '🩸', rarity: 'epic', cost: 4, role: 'lifestealing caster', hp: 402, dmg: 58, cd: 1.1, range: 4.0, speed: 1.0, targets: 'any', proj: 'spark', radius: 0.45, deployCd: 1.2, arena: 8,
+    { slug: 'siphonpriest', name: 'Siphon Priest', icon: '🩸', rarity: 'epic', cost: 4, role: 'lifestealing caster', hp: 387, dmg: 55, cd: 1.1, range: 4.0, speed: 1.0, targets: 'any', proj: 'spark', radius: 0.45, deployCd: 1.2, arena: 8,
       mech: { lifesteal: 0.3 },
       desc: 'A ranged caster that heals itself for 30% of the damage it deals. Hard to wear down slowly; burst it or stun it.',
       ability: ab('Blood Rite', 7, 15, 1.08, 1.08) },
-    { slug: 'snaremine', name: 'Snare Mine', icon: '🪤', rarity: 'rare', cost: 2, role: 'hidden trap', building: true, lifetime: 30, hp: 246, dmg: 185, cd: 1, range: 0, speed: 0, targets: 'none', proj: 'none', radius: 0.55, deployCd: 1.0, arena: 9,
+    { slug: 'snaremine', name: 'Snare Mine', icon: '🪤', rarity: 'rare', cost: 2, role: 'hidden trap', building: true, lifetime: 30, hp: 279, dmg: 210, cd: 1, range: 0, speed: 0, targets: 'none', proj: 'none', radius: 0.55, deployCd: 1.0, arena: 9,
       mech: { hide: true, trap: { trigger: 1.2, radius: 2.2, stun: 2.0 } },
       desc: 'Buried and untargetable. The first enemy ground troop to step near it sets it off: heavy damage and a 2 s root in a wide area. Flyers pass over it. Lasts 30 s.',
       ability: ab('Barbed Snare', 6, 12, 1.12, 1) },
@@ -270,10 +270,69 @@
       mech: { empower: { radius: 5, mult: 1.35 } },
       desc: 'Your troops within 5 tiles deal 35% more damage. Doesn\'t attack. Lasts 30 s; enemies can destroy it to end the beat.',
       ability: ab('Battle Rhythm', 6, 12, 1, 1.15) },
+    // ── New mechanics (2026-11-20): each card brings a rule no other card has ──
+    { slug: 'slimecolossus', name: 'Slime Colossus', icon: '🟢', rarity: 'epic', cost: 6, role: 'splitting tank', hp: 1055, dmg: 58, cd: 1.5, range: 0.7, speed: 0.75, targets: 'buildings', proj: 'melee', radius: 0.85, deployCd: 1.5, arena: 4, since: 2611, mass: 8,
+      mech: { deathSpawn: { card: 'slimeling', count: 2 } },
+      desc: 'Building-targeting blob. Splits into 2 Slimelings when it falls, and each of those splits into 2 Slimelets: three stages to chew through.',
+      ability: ab('Gooey Core', 12, 30, 1.05, 1.08) },
+    { slug: 'ashbird', name: 'Ashbird', icon: '🐦‍🔥', rarity: 'legendary', cost: 4, role: 'reborn flyer', air: true, hp: 315, dmg: 53, cd: 1.4, range: 2.0, speed: 1.25, targets: 'any', proj: 'flare', splash: 1.0, radius: 0.55, deployCd: 1.2, arena: 6, since: 2611,
+      mech: { deathSpawn: { card: 'emberegg', count: 1 } },
+      desc: 'Flying fire-spitter (splash). When it falls it leaves an Ember Egg; if the egg survives 4 s, the Ashbird hatches again (once).',
+      ability: ab('Kindling', 12, 30, 1.05, 1.05) },
+    { slug: 'bladedancer', name: 'Blade Dancer', icon: '⚔️', rarity: 'legendary', cost: 5, role: 'parrying duelist', hp: 751, dmg: 100, cd: 1.2, range: 0.7, speed: 1.0, targets: 'ground', proj: 'melee', radius: 0.5, deployCd: 1.3, arena: 7, since: 2611,
+      mech: { parry: { cd: 4, cap: 3 } },
+      desc: 'Swordsman who parries: the first melee hit every 4 s is blocked completely and thrown back at the attacker. Ranged hits and spells get through.',
+      ability: ab('Riposte', 12, 30, 1.08, 1.0) },
+    { slug: 'echofield', name: 'Echo Field', icon: '🪞', rarity: 'epic', cost: 3, role: 'cloning spell', spell: true, instant: true, friendly: true, hp: 0, dmg: 0, cd: 1, range: 0, speed: 0, targets: 'any', proj: 'clone', splash: 3.0, radius: 0, towerMult: 0, deployCd: 1.0, arena: 6, since: 2611,
+      desc: 'Copies your troops inside the circle (up to 10). Copies have 1 health but hit just as hard. Copies and buildings are never copied.',
+      ability: ab('Resonance', 12, 30, 1, 1) },
+    { slug: 'harpoongunner', name: 'Harpoon Gunner', icon: '🪝', rarity: 'rare', cost: 3, role: 'hooking ranger', hp: 313, dmg: 45, cd: 1.3, range: 5.5, speed: 1.0, targets: 'any', proj: 'slug', radius: 0.45, deployCd: 1.1, arena: 3, since: 2611,
+      mech: { hook: { cd: 7, pull: 3, min: 2.5 } },
+      desc: 'Every 7 s, her first shot at a troop 2.5+ tiles away harpoons it and drags it 3 tiles toward her (heavy troops move less).',
+      ability: ab('Barbed Line', 12, 30, 1.05, 1.05) },
+    { slug: 'twinriders', name: 'Twin Riders', icon: '🐎', rarity: 'rare', cost: 5, role: 'two-lane raiders', count: 2, hp: 471, dmg: 87, cd: 1.4, range: 0.6, speed: 2.0, targets: 'buildings', proj: 'melee', radius: 0.5, deployCd: 1.3, arena: 2, since: 2611,
+      mech: { splitLanes: true },
+      desc: 'Two fast riders that split: one charges down the lane you pick, the other takes the mirror spot in the other lane.',
+      ability: ab('Split Up', 12, 30, 1.05, 1.05) },
+    // ── Champions (2026-11-20): rarity 'champion', up to two per deck (any number on the field); each
+    //    has an ability you trigger in battle (ABILITIES, "Heroes and Champions"). Level-1 stats like
+    //    every card; collected Champions start at level 11.
+    { slug: 'gearwright', name: 'Gearwright', icon: '🔩', rarity: 'champion', cost: 4, role: 'engineer champion', hp: 598, dmg: 60, cd: 1.1, range: 4.5, speed: 1.0, targets: 'any', proj: 'slug', radius: 0.5, deployCd: 1.2, arena: 5, champion: 'sentry', since: 2611,
+      desc: 'Ranged engineer. Ability (2 elixir, 14 s): Deploy Sentry, a turret beside her that shoots air and ground for 12 s.',
+      ability: ab('Spare Parts', 12, 30, 1.05, 1.05) },
+    { slug: 'tideshaman', name: 'Tide Shaman', icon: '🌊', rarity: 'champion', cost: 4, role: 'control champion', hp: 577, dmg: 67, cd: 1.3, range: 4.5, speed: 1.0, targets: 'any', proj: 'ice', radius: 0.5, deployCd: 1.2, arena: 5, champion: 'undertow', since: 2611,
+      desc: 'Ranged caster. Ability (2 elixir, 12 s): Undertow drags nearby enemy ground troops toward her (heavy ones move less) and slows them.',
+      ability: ab('Riptide', 12, 30, 1.05, 1.05) },
+    { slug: 'blinkduelist', name: 'Blink Duelist', icon: '🗡️', rarity: 'champion', cost: 4, role: 'duelist champion', hp: 577, dmg: 87, cd: 1.1, range: 0.6, speed: 1.5, targets: 'ground', proj: 'melee', radius: 0.5, deployCd: 1.2, arena: 6, champion: 'blink', since: 2611,
+      desc: 'Fast swordsman. Ability (1 elixir, 7 s): Phase Step blinks to the toughest enemy troop within 6 tiles and hits it for 2.5x.',
+      ability: ab('Keen Edge', 12, 30, 1.05, 1.05) },
+    { slug: 'hivemother', name: 'Hive Mother', icon: '🪺', rarity: 'champion', cost: 5, role: 'swarm champion', air: true, hp: 640, dmg: 48, cd: 1.0, range: 3.0, speed: 1.0, targets: 'any', proj: 'spark', radius: 0.6, deployCd: 1.3, arena: 6, champion: 'swarmrelease', since: 2611,
+      desc: 'Flying queen. Gains Nectar when enemy troops die within 5 tiles. Ability (1 elixir, 4 s): Swarm Release turns all Nectar (up to 6) into bees.',
+      ability: ab('Royal Jelly', 12, 30, 1.05, 1.05) },
+    { slug: 'stormcaller', name: 'Storm Caller', icon: '⛈️', rarity: 'champion', cost: 5, role: 'storm champion', hp: 517, dmg: 63, cd: 1.3, range: 5.0, speed: 1.0, targets: 'any', proj: 'spark', radius: 0.5, deployCd: 1.3, arena: 7, champion: 'thunderhead', since: 2611,
+      desc: 'Ranged caster. Ability (2 elixir, 15 s): Thunderhead strikes random enemies within 5 tiles every 0.6 s for 3 s, with short stuns.',
+      ability: ab('Static Field', 12, 30, 1.05, 1.05) },
+    { slug: 'aegispaladin', name: 'Aegis Paladin', icon: '⚜️', rarity: 'champion', cost: 5, role: 'protector champion', hp: 1035, dmg: 74, cd: 1.3, range: 0.7, speed: 0.9, targets: 'ground', proj: 'melee', radius: 0.65, deployCd: 1.3, arena: 7, champion: 'aegislink', since: 2611,
+      desc: 'Heavy knight. Ability (2 elixir, 16 s): Aegis Link splits a big shield between him and every allied troop within 4 tiles.',
+      ability: ab('Oathkeeper', 12, 30, 1.05, 1.05) },
+    { slug: 'ironmatron', name: 'Iron Matron', icon: '🦾', rarity: 'champion', cost: 6, role: 'siege champion', hp: 1720, dmg: 135, cd: 1.5, range: 0.7, speed: 0.9, targets: 'buildings', proj: 'melee', radius: 0.75, deployCd: 1.5, arena: 8, champion: 'overclock', since: 2611,
+      desc: 'Building-buster. Ability (2 elixir, 14 s): Overclock gives +60% move and attack speed for 5 s and immunity to stuns, slows and shoves.',
+      ability: ab('Hardened Frame', 12, 30, 1.05, 1.05) },
+    { slug: 'chronosage', name: 'Chrono Sage', icon: '⌛', rarity: 'champion', cost: 5, role: 'time champion', hp: 555, dmg: 59, cd: 1.2, range: 5.0, speed: 1.0, targets: 'any', proj: 'beam', radius: 0.5, deployCd: 1.3, arena: 9, champion: 'rewind', since: 2611,
+      desc: 'Ranged mage. Ability (2 elixir, 18 s): Rewind sets her and nearby allied troops back to their health of 3 s ago and clears stuns and slows.',
+      ability: ab('Borrowed Time', 12, 30, 1.05, 1.05) },
   ];
 
   // Token units: spawned by other cards, never in a deck or the collection
   const TOKENS = [
+    // Splitting / rebirth stages (2026-11-20)
+    { slug: 'slimeling', name: 'Slimeling', icon: '🟩', rarity: 'common', cost: 0, role: 'colossus split', hp: 306, dmg: 29, cd: 1.3, range: 0.6, speed: 1.0, targets: 'buildings', proj: 'melee', radius: 0.55, mech: { deathSpawn: { card: 'slimelet', count: 2 } } },
+    { slug: 'slimelet', name: 'Slimelet', icon: '🟢', rarity: 'common', cost: 0, role: 'slimeling split', hp: 80, dmg: 16, cd: 1.0, range: 0.5, speed: 1.5, targets: 'ground', proj: 'melee', radius: 0.35 },
+    { slug: 'emberegg', name: 'Ember Egg', icon: '🥚', rarity: 'common', cost: 0, role: 'ashbird egg', hp: 260, dmg: 0, cd: 1, range: 0, speed: 0, targets: 'none', proj: 'none', radius: 0.45, mech: { hatch: { card: 'ashreborn', after: 4 } } },
+    { slug: 'ashreborn', name: 'Ashbird (reborn)', icon: '🐦‍🔥', rarity: 'common', cost: 0, role: 'hatched ashbird', air: true, hp: 315, dmg: 53, cd: 1.4, range: 2.0, speed: 1.25, targets: 'any', proj: 'flare', splash: 1.0, radius: 0.55 },
+    // Champion summons (2026-11-20)
+    { slug: 'sentrybot', name: 'Sentry', icon: '🗼', rarity: 'common', cost: 0, role: 'gearwright turret', building: true, lifetime: 12, hp: 320, dmg: 28, cd: 0.8, range: 5.0, speed: 0, targets: 'any', proj: 'bolt', radius: 0.6 },
+    { slug: 'hivebee', name: 'Hive Bee', icon: '🐝', rarity: 'common', cost: 0, role: 'hive mother bee', air: true, hp: 70, dmg: 28, cd: 0.9, range: 0.6, speed: 2.0, targets: 'any', proj: 'melee', radius: 0.3 },
     { slug: 'paratrooper', name: 'Paratrooper', icon: '🪖', rarity: 'common', cost: 0, role: 'dropped trooper', hp: 75, dmg: 38, cd: 1.0, range: 0.5, speed: 1.5, targets: 'ground', proj: 'melee', radius: 0.35 },
     { slug: 'hangardrone', name: 'Hangar Drone', icon: '🚁', rarity: 'common', cost: 0, role: 'spawned drone', air: true, hp: 110, dmg: 38, cd: 1.0, range: 2.5, speed: 1.6, targets: 'any', proj: 'spark', radius: 0.35 },
     { slug: 'cryptskel', name: 'Skeleton', icon: '💀', rarity: 'common', cost: 0, role: 'spawned skeleton', hp: 55, dmg: 50, cd: 1.0, range: 0.5, speed: 1.5, targets: 'ground', proj: 'melee', radius: 0.32 },
@@ -328,6 +387,49 @@
   };
 
   const EVOLUTIONS = {
+    // ── Added 2026-11-20 (each reuses a tested Evolution mechanic on a card that had none) ──
+    wolfpack: {
+      name: 'Dire Pack', cycles: 1, hp: 1, dmg: 1, role: 'swarm', theme: 'rage',
+      ability: 'Blood Howl',
+      desc: 'Each wolf that falls makes the survivors 35% faster (up to twice).',
+      counter: 'Splash that kills the whole pack at once leaves nobody to howl.',
+      mech: { rally: { per: 0.35, max: 2 } },
+    },
+    teslapit: {
+      name: 'Arc Pit', cycles: 1, hp: 1, dmg: 1, role: 'building', theme: 'storm',
+      ability: 'Ground Arc',
+      desc: 'Every 3rd zap also discharges around the pit: damage and a shove to nearby ground troops.',
+      counter: 'Flyers and building-targeting tanks from range; spells that hit it while it is up.',
+      mech: { pulse: { every: 3, radius: 2.2, dmgMult: 0.6, knock: 0.8 } },
+    },
+    flakgunner: {
+      name: 'Flak Battery', cycles: 1, hp: 1, dmg: 1, role: 'ranged', theme: 'ember',
+      ability: 'Burst Shells',
+      desc: 'Each shell bursts into 3 fragments that pepper nearby flyers (one fragment per flyer per shot).',
+      counter: 'Ground troops: it still can\'t shoot them.',
+      mech: { cluster: { count: 3, spread: 1.4, dmgMult: 0.35, radius: 0.9 } },
+    },
+    moledriller: {
+      name: 'Bore King', cycles: 2, hp: 1, dmg: 1, role: 'melee', theme: 'diamond',
+      ability: 'Deep Bore',
+      desc: 'Each hit in a row on the same target digs 30% deeper (up to +90%). Switching targets or a stun resets it.',
+      counter: 'Distract it, or stun it, before it settles on a tower.',
+      mech: { stackHits: { per: 0.3, max: 3 } },
+    },
+    shieldknight: {
+      name: 'Vanguard', cycles: 2, hp: 1, dmg: 1, role: 'tank', theme: 'shield',
+      ability: 'Shield Wall',
+      desc: 'When it lands and every 8 s, gives the 3 nearest other friendly troops a 90 HP shield.',
+      counter: 'Splash and spells strip shields; kill the Vanguard to stop them.',
+      mech: { allyShield: { every: 8, amount: 90, radius: 3, max: 3 } },
+    },
+    mortarbunker: {
+      name: 'Cratermaker', cycles: 2, hp: 1, dmg: 1, role: 'building', theme: 'quake',
+      ability: 'Tar Shells',
+      desc: 'Every shell leaves a 3-second crater that slows enemy troops and buildings in it by 45%.',
+      counter: 'Flyers, and anything that reaches the bunker inside its blind spot.',
+      mech: { impactZone: { kind: 'slow', slow: 0.55, dur: 3, radius: 1.8 } },
+    },
     brawler: {
       name: 'Juggernaut', cycles: 2, hp: 1.08, dmg: 1, role: 'melee', theme: 'steel',
       ability: 'Quake Fist',
@@ -542,6 +644,10 @@
       variant: idx,
       solo: !!(a.spell || a.arena != null),
       token: !!token,
+      champion: a.champion || null,
+      newRoster: !!a.since,
+      mass: a.mass || 0,
+      immune: a.immune || null,
       desc: a.desc || BASE_DESC[a.slug] || '',
     };
   }
@@ -573,11 +679,65 @@
   const STARTER_DECK = ['scout', 'brawler', 'siege', 'guardian', 'voltbug', 'drillcat', 'ramhog', 'flarepod'];
   const MAX_DECK = 8;
 
+  /*
+   * Card and tower levels (2026-11-20). One curve for everything: each level multiplies the
+   * level-scaled stats by GROWTH (10%, compounded), so at equal levels every matchup plays exactly
+   * like level 1 and only level gaps matter. The card table holds level-1 stats.
+   *   Scaled: hitpoints, damage, shields, heals, spawned units (they inherit the level), building HP,
+   *   spell damage (crown towers take the card's own towerMult of it), Evolution/Hero/Champion numbers
+   *   that are derived from hp/dmg.
+   *   Never scaled: hit speed, move speed, range, counts, durations, radii, lifetimes, cooldowns.
+   *   Rounding: hitpoints round to whole numbers; damage keeps 2 decimals (the engine's long-standing
+   *   rule, so fractional DoT ticks add up exactly).
+   * START is the lowest level a collected card of that rarity can be. It is a collection rule
+   * (collectionLevel: the page's saves and CardProgress), not a battle rule: decks handed to the engine
+   * keep the levels they were given, so event loaners and forced-level modes stay even.
+   */
+  const LEVEL_RULES = {
+    MIN: 1,
+    MAX: 16,
+    TOURNAMENT: 11,
+    GROWTH: 1.1,
+    START: { common: 1, rare: 3, epic: 6, legendary: 9, champion: 11 },
+    ROUND: { hp: 'integer', dmg: 'two decimals', shield: 'integer', heal: 'two decimals' },
+    UNSCALED: ['cd', 'speed', 'range', 'count', 'duration', 'radius', 'lifetime', 'cooldown'],
+  };
+  const MAX_LEVEL = LEVEL_RULES.MAX;
+  function levelMult(level) {
+    const l = clamp(Math.floor(Number(level) || 1), LEVEL_RULES.MIN, LEVEL_RULES.MAX);
+    return Math.pow(LEVEL_RULES.GROWTH, l - 1);
+  }
+  function startLevel(rarity) { return LEVEL_RULES.START[rarity] || 1; }
+  /** A collected card's level, cleaned: whole number, at least its rarity's start level, at most MAX. */
+  function collectionLevel(cardId, level) {
+    const c = CARD_MAP[cardId];
+    const floor = c && !c.token ? startLevel(c.rarity) : 1;
+    return clamp(Math.floor(Number(level) || 1), floor, MAX_LEVEL);
+  }
+
+  /** Tower level that goes with a deck when none is given: the deck's average card level, rounded. */
+  function deckTowerLevel(deck) {
+    const lv = (deck || []).map((c) => Number(c && c.level) || 1);
+    return lv.length ? clamp(Math.round(lv.reduce((a, b) => a + b, 0) / lv.length), 1, MAX_LEVEL) : 1;
+  }
+  /**
+   * King Tower Level from a collection ({ id: { unlocked, level } }): the level that your 8 best cards
+   * have all reached (the 8th-highest card level). Towers never fall below it, and Tower Troops are
+   * capped at it. Tower Troops themselves don't count.
+   */
+  function kingTowerLevel(collection) {
+    const lv = Object.keys(collection || {})
+      .filter((id) => CARD_MAP[id] && !CARD_MAP[id].token && !CARD_MAP[id].towerTroop && collection[id] && collection[id].unlocked)
+      .map((id) => collectionLevel(id, collection[id].level))
+      .sort((a, b) => b - a);
+    return lv.length >= MAX_DECK ? lv[MAX_DECK - 1] : 1;
+  }
+
   function getCardStatsAtLevel(id, level, abilityUnlocked, mastery) {
     const card = CARD_MAP[id];
     if (!card) return null;
-    const lvl = clamp(level || 1, 1, 14);
-    const scale = 1 + (lvl - 1) * 0.075;
+    const lvl = clamp(Math.floor(level || 1), 1, MAX_LEVEL);
+    const scale = levelMult(lvl);
     const abilityReady = !!abilityUnlocked && !!card.ability && lvl >= card.ability.minLevel && (mastery || 0) >= card.ability.minMastery;
     return {
       ...card,
@@ -585,21 +745,22 @@
       lvlScale: scale,
       hpScaled: Math.round(card.hp * scale * (abilityReady ? card.ability.hpBoost : 1)),
       dmgScaled: +(card.dmg * scale * (abilityReady ? card.ability.dmgBoost : 1)).toFixed(2),
-      deployCdScaled: Math.max(0.62, card.deployCd - (lvl - 1) * 0.02),
+      deployCdScaled: Math.max(0.62, card.deployCd - (Math.min(lvl, 14) - 1) * 0.02),
       abilityReady,
     };
   }
 
   // Tower stats from the player's building levels (multipliers are for AI tuning)
   function towerStats(towerLevel, kingLevel, mults) {
-    const tl = clamp(Math.floor(towerLevel || 1), 1, 20);
-    const kl = clamp(Math.floor(kingLevel || 1), 1, 20);
+    // Towers follow the card curve (LEVEL_RULES), so troops and towers keep the same ratio at every level
+    const tl = clamp(Math.floor(towerLevel || 1), 1, MAX_LEVEL);
+    const kl = clamp(Math.floor(kingLevel || 1), 1, MAX_LEVEL);
     const m = mults || {};
     return {
-      princessHp: Math.round((840 + (tl - 1) * 60) * (m.tower || 1)),
-      princessDmg: 30 + (tl - 1) * 2,
-      kingHp: Math.round((1300 + (kl - 1) * 120) * (m.king || 1)),
-      kingDmg: 34 + (kl - 1) * 2,
+      princessHp: Math.round(1680 * levelMult(tl) * (m.tower || 1)),
+      princessDmg: +(30 * levelMult(tl)).toFixed(2),
+      kingHp: Math.round(2600 * levelMult(kl) * (m.king || 1)),
+      kingDmg: +(34 * levelMult(kl)).toFixed(2),
     };
   }
 
@@ -619,23 +780,42 @@
     const seen = new Set();
     const slots = clamp(Math.floor(evoSlots == null ? EVO_RULES.maxSlots : evoSlots), 0, EVO_RULES.maxSlots);
     let evos = 0;
-    (Array.isArray(raw) ? raw : []).forEach((entry) => {
+    let champs = 0;
+    // A Champion takes its Hero/Wild slot first, so Heroes and Evolutions fit around it
+    const list = (Array.isArray(raw) ? raw : []).slice(0, 64);
+    // Champions take their slots first (up to FORM_RULES.maxChampions distinct ones)
+    const champIds = new Set();
+    list.forEach((e) => {
+      const id = e && (typeof e === 'string' ? e : String(e.id || ''));
+      if (id && isChampion(id) && CARD_MAP[id] && !CARD_MAP[id].token && champIds.size < FORM_RULES.maxChampions) champIds.add(id);
+    });
+    let specials = champIds.size; // Heroes + Champions
+    list.forEach((entry) => {
       if (out.length >= MAX_DECK || !entry) return;
       const e = typeof entry === 'string' ? { id: entry } : entry;
       const id = String(e.id || '');
       if (!CARD_MAP[id] || CARD_MAP[id].token || seen.has(id)) return;
+      // Up to FORM_RULES.maxChampions Champions per deck; extra Champions are dropped
+      const champ = isChampion(id);
+      if (champ && champs >= FORM_RULES.maxChampions) return;
       seen.add(id);
-      const evo = !!e.evo && !!evolutionOf(id) && evos < slots;
+      // Forms: a card is normal, evolved or a Hero, never two at once. Evolutions fill the Evo slot
+      // then the Wild slot; Heroes and Champions fill the Hero slot then the Wild slot.
+      const evo = !!e.evo && !!evolutionOf(id) && evos < slots && evos + specials < FORM_LIMITS.total;
       if (evo) evos++;
+      const hero = !evo && !!e.hero && !!heroOf(id) && specials < FORM_LIMITS.hero && evos + specials < FORM_LIMITS.total;
+      if (champ) champs++; // its slot was reserved above
+      if (hero) specials++;
       out.push({
         id,
-        level: clamp(Math.floor(Number(e.level) || 1), 1, 14),
+        level: clamp(Math.floor(Number(e.level) || 1), 1, MAX_LEVEL),
         abilityUnlocked: !!e.abilityUnlocked,
         mastery: Math.max(0, Number(e.mastery) || 0),
         evo,
+        hero,
       });
     });
-    if (out.length === 0) return STARTER_DECK.map((id) => ({ id, level: 1, abilityUnlocked: false, mastery: 0, evo: false }));
+    if (out.length === 0) return STARTER_DECK.map((id) => ({ id, level: 1, abilityUnlocked: false, mastery: 0, evo: false, hero: false }));
     return out;
   }
 
@@ -1014,6 +1194,7 @@
     // Game-mode library (see "Objective modes" and normalizeRules): all off in a normal battle
     infiniteElixir: false, towerLevel: 0, unitCap: 0, announceStages: false, deployDepth: 0, kingOnly: false, vault: null, towerHp: null,
     playLimit: null, defenses: [], scoreToWin: 0, touchdown: null, capture: null, payload: null, treasure: null, gambit: null,
+    duo: false,                // 2v2: each side has a second seat (its own deck, hand and elixir); towers and units are shared
     hill: null,                // { spots: [{x,y}], every, r, rate, points }: King of the Hill
     waves: null,               // [{ at, units: [{ card, n, lane, level }] }]: scripted attackers for side B
     boss: null,                // { at, card, lane, level }: a scripted boss for side B
@@ -1055,9 +1236,9 @@
       knockOnHit: num(r.knockOnHit, 0, 0, 1),
       spellEcho: num(r.spellEcho, 0, 0, 1),
       buildingElixir: num(r.buildingElixir, 0, 0, 0.5),
-      deckLevel: Math.floor(num(r.deckLevel, 0, 0, 14)),
+      deckLevel: Math.floor(num(r.deckLevel, 0, 0, MAX_LEVEL)),
       modWarn: num(r.modWarn, d.modWarn, 0, 10),
-      cardLevel: Math.floor(num(r.cardLevel, 0, 0, 14)),
+      cardLevel: Math.floor(num(r.cardLevel, 0, 0, MAX_LEVEL)),
       blackout: !!r.blackout,
     };
     out.upgrades = normalizeUpgradeRules(r.upgrades);
@@ -1098,11 +1279,11 @@
       at: num(w && w.at, 0, 0, 900),
       units: (Array.isArray(w && w.units) ? w.units : []).slice(0, 8)
         .filter((u) => u && CARD_MAP[u.card])
-        .map((u) => ({ card: String(u.card), n: Math.floor(num(u.n, 1, 1, 6)), lane: u.lane === 1 ? 1 : 0, level: Math.floor(num(u.level, 1, 1, 14)) })),
+        .map((u) => ({ card: String(u.card), n: Math.floor(num(u.n, 1, 1, 6)), lane: u.lane === 1 ? 1 : 0, level: Math.floor(num(u.level, 1, 1, MAX_LEVEL)) })),
     })).filter((w) => w.units.length).sort((a, b) => a.at - b.at) : null;
     if (out.waves && !out.waves.length) out.waves = null;
     out.boss = r.boss && CARD_MAP[r.boss.card] && CARD_MAP[r.boss.card].mech && CARD_MAP[r.boss.card].mech.boss
-      ? { at: num(r.boss.at, 3, 0, 120), card: String(r.boss.card), lane: r.boss.lane === 1 ? 1 : 0, level: Math.floor(num(r.boss.level, 1, 1, 14)), extraSummon: !!r.boss.extraSummon }
+      ? { at: num(r.boss.at, 3, 0, 120), card: String(r.boss.card), lane: r.boss.lane === 1 ? 1 : 0, level: Math.floor(num(r.boss.level, 1, 1, MAX_LEVEL)), extraSummon: !!r.boss.extraSummon }
       : null;
     out.modifiers = (Array.isArray(r.modifiers) ? r.modifiers : []).slice(0, 40)
       .filter((m) => m && MODIFIERS[m.id])
@@ -1110,7 +1291,7 @@
       .sort((a, b) => a.at - b.at);
     // ── Mode rules (game-mode library, 2026-10-15). All off by default. ──
     out.infiniteElixir = !!r.infiniteElixir;                       // elixir is always full
-    out.towerLevel = Math.floor(num(r.towerLevel, 0, 0, 14));      // >0: both sides' towers at this level (standard-level modes)
+    out.towerLevel = Math.floor(num(r.towerLevel, 0, 0, MAX_LEVEL));      // >0: both sides' towers at this level (standard-level modes)
     out.unitCap = Math.floor(num(r.unitCap, 0, 0, 200));            // per side, 0 = none
     out.announceStages = !!r.announceStages;                       // elixir-rate changes are announced (Ramp-Up)
     out.deployDepth = num(r.deployDepth, 0, 0, 8);                 // troops/buildings must be this far behind the river
@@ -1120,7 +1301,7 @@
     out.playLimit = r.playLimit && typeof r.playLimit === 'object' ? { A: Math.floor(num(r.playLimit.A, 0, 0, 99)), B: Math.floor(num(r.playLimit.B, 0, 0, 99)) } : null;
     out.defenses = (Array.isArray(r.defenses) ? r.defenses : []).slice(0, 16)
       .filter((d) => d && CARD_MAP[d.card] && CARD_MAP[d.card].building && (d.side === 'A' || d.side === 'B'))
-      .map((d) => ({ card: String(d.card), side: d.side, x: num(d.x, MID_X, 1, W - 1), y: num(d.y, H / 2, 1, H - 1), level: Math.floor(num(d.level, 1, 1, 14)) }));
+      .map((d) => ({ card: String(d.card), side: d.side, x: num(d.x, MID_X, 1, W - 1), y: num(d.y, H / 2, 1, H - 1), level: Math.floor(num(d.level, 1, 1, MAX_LEVEL)) }));
     out.scoreToWin = Math.floor(num(r.scoreToWin, 0, 0, 1000));
     out.touchdown = r.touchdown ? { depth: num(r.touchdown.depth, 2.5, 1, 6) } : null;
     out.capture = r.capture && Array.isArray(r.capture.spots) && r.capture.spots.length
@@ -1132,6 +1313,7 @@
       ? { pool: [...new Set(r.gambit.pool.map(String))].filter((id) => CARD_MAP[id] && !CARD_MAP[id].token).slice(0, 60) }
       : null;
     if (out.gambit && out.gambit.pool.length < 8) out.gambit = null;
+    out.duo = !!r.duo;
     return out;
   }
 
@@ -1304,7 +1486,9 @@
     p.cooldowns = {};
     p.evo = {}; // equipped Evolutions: cardId -> { need, charge }
     p.size = {}; // Size Roulette: cardId -> 'tiny' | 'mega' for the copy in hand
+    p.hero = {}; // Hero forms: cardId -> true (see "Heroes and Champions")
     deck.forEach((c) => {
+      if (c.hero && heroOf(c.id) && !(rules.heroes && rules.heroes.disabled)) p.hero[c.id] = true;
       p.cards[c.id] = applyCardMods(getCardStatsAtLevel(c.id, c.level, c.abilityUnlocked, c.mastery), rules.cardMods);
       p.cooldowns[c.id] = 0;
       // Events can switch Evolutions off, or hand out every card's Evolution for this match only
@@ -1329,9 +1513,11 @@
       cooldowns: {},
       damageDealt: 0,
       cardsPlayed: 0,
+      elixirSpent: 0,
       evoPlayed: 0,
       evo: {},
       size: {},
+      hero: {},
       kills: 0,
       emoteLog: [],
     };
@@ -1798,9 +1984,35 @@
   }
 
 
-  function makeTower(side, kind, laneIdx, stats) {
+  /*
+   * Tower Troops (2026-11-20): who stands on your Princess Towers. Chosen per player (not a deck
+   * card), defaults to the Sentinel, and plays at the tower's own level (so it never outlevels your
+   * King Tower Level). Multipliers apply to the Princess Tower's level stats; the King Tower is never
+   * changed. Unknown ids fall back to the Sentinel.
+   *   ammo: a magazine (fires at `cd` while it has knives, reloads one every `reload` seconds)
+   *   heal: every `every` s, heals the most hurt allied troop within the tower's range by `pct` of its max HP
+   */
+  const TOWER_TROOPS = {
+    sentinel: { name: 'Sentinel', icon: '🏹', rarity: 'common', arena: 0, hp: 1, dmg: 1, cd: 0.8, proj: 'arrow',
+      desc: 'The all-rounder: steady arrows at air and ground. No tricks, no weak spots.' },
+    cannoncrew: { name: 'Cannon Crew', icon: '💣', rarity: 'epic', arena: 2, hp: 0.86, dmg: 2.85, cd: 2.2, proj: 'shell',
+      desc: 'One heavy cannonball every 2.2 s (2.85x damage). Great against big troops, wasteful against swarms. 14% less tower health.' },
+    knifejuggler: { name: 'Knife Juggler', icon: '🔪', rarity: 'legendary', arena: 5, hp: 0.9, dmg: 0.6, cd: 0.33, proj: 'slug', ammo: { max: 8, reload: 0.65 },
+      desc: 'Holds 8 knives and throws 3 a second (0.6x each); a new knife is ready every 0.65 s. Huge bursts, weaker under long pressure. 10% less tower health.' },
+    fieldmedic: { name: 'Field Medic', icon: '⛑️', rarity: 'legendary', arena: 7, hp: 0.9, dmg: 0.9, cd: 0.8, proj: 'arrow', heal: { every: 9, pct: 0.3 },
+      desc: 'Every 9 s patches up your most hurt troop in range for 30% of its health. Shoots 10% softer; 10% less tower health.' },
+  };
+  function towerTroopOf(id) { return TOWER_TROOPS[id] ? id : 'sentinel'; }
+
+  function makeTower(side, kind, laneIdx, stats, troopId) {
     const princess = kind === 'princess';
+    const tt = princess ? TOWER_TROOPS[towerTroopOf(troopId)] : null;
+    const hp = princess ? Math.round(stats.princessHp * tt.hp) : stats.kingHp;
     return {
+      troop: princess ? towerTroopOf(troopId) : undefined,
+      ammo: tt && tt.ammo ? tt.ammo.max : undefined,
+      reloadT: 0,
+      healT: tt && tt.heal ? tt.heal.every * 0.5 : 0,
       id: princess ? `T-${side}-${laneIdx ? 'R' : 'L'}` : `T-${side}-K`,
       kind: 'tower',
       tower: kind,
@@ -1810,10 +2022,10 @@
       y: princess ? TOWER_LAYOUT.princessY[side] : TOWER_LAYOUT.kingY[side],
       half: princess ? 1.5 : 2,
       radius: princess ? 1.5 : 2,
-      hp: princess ? stats.princessHp : stats.kingHp,
-      hpMax: princess ? stats.princessHp : stats.kingHp,
-      dmg: princess ? stats.princessDmg : stats.kingDmg,
-      cd: princess ? 0.8 : 1.0,
+      hp,
+      hpMax: hp,
+      dmg: princess ? +(stats.princessDmg * tt.dmg).toFixed(2) : stats.kingDmg,
+      cd: princess ? tt.cd : 1.0,
       range: princess ? 7.5 : 7,
       active: princess,
       air: false,
@@ -1827,7 +2039,7 @@
 
   /**
    * opts.decks.A / opts.decks.B: deck lists (see normalizeDeck)
-   * opts.towers.A / opts.towers.B: { towerLevel, kingLevel, towerMult, kingMult }
+   * opts.towers.A / opts.towers.B: { towerLevel, kingLevel, towerMult, kingMult, troop } (troop: a TOWER_TROOPS id)
    */
   function createMatch(opts) {
     const o = opts || {};
@@ -1862,6 +2074,8 @@
       swapNo: 0,                     // deck swaps done
       chaos: null,                   // C.H.A.O.S.: { next, active, upgrades: { A, B }, history } (see freshChaos)
       obj: null,                     // objective modes: payload cart, held zones, chests (see freshObjectives)
+      mates: null,                   // 2v2: { A, B } second-seat players (see "2v2 seats")
+      acts: [],                      // Hero/Champion abilities in play (see "Heroes and Champions")
       stage: 0,                      // Ramp-Up: index of the current elixir stage
     };
     const rules = state.rules;
@@ -1873,14 +2087,26 @@
       const p = createPlayer(side, deck, rules);
       state.players[side] = p;
       p.hand.forEach((id) => rollSize(state, p, id));
+      if (rules.duo) {
+        // 2v2: the second seat's own deck (A2 / B2), hand and elixir
+        let deck2 = normalizeDeck(o.decks && o.decks[`${side}2`]);
+        if (rules.cardLevel) deck2 = deck2.map((c) => ({ ...c, level: rules.cardLevel }));
+        const mate = createPlayer(side, deck2, rules);
+        mate.seat = 1;
+        state.mates = state.mates || {};
+        state.mates[side] = mate;
+      }
       if (rules.noTowers.includes(side)) return;
       let t = (o.towers && o.towers[side]) || {};
+      // No tower levels given (online, tests, bots): towers match the deck (deckTowerLevel), so cards
+      // never outgrow towers that nobody set
+      if (t.towerLevel == null && t.kingLevel == null) { const dl = deckTowerLevel(deck); t = { ...t, towerLevel: dl, kingLevel: dl }; }
       if (rules.towerLevel) t = { ...t, towerLevel: rules.towerLevel, kingLevel: rules.towerLevel };
       const th = rules.towerHp || { princess: 1, king: 1 };
       const stats = towerStats(t.towerLevel, t.kingLevel, { tower: (t.towerMult || 1) * th.princess, king: (t.kingMult || 1) * th.king * (rules.vault ? rules.vault.hp : 1) });
       if (!rules.kingOnly) {
-        state.towers.push(makeTower(side, 'princess', 0, stats));
-        state.towers.push(makeTower(side, 'princess', 1, stats));
+        state.towers.push(makeTower(side, 'princess', 0, stats, t.troop));
+        state.towers.push(makeTower(side, 'princess', 1, stats, t.troop));
       }
       const king = makeTower(side, 'king', -1, stats);
       // Heist: the King Tower is the vault, awake from the start; it only shoots if the rules say so
@@ -2075,6 +2301,12 @@
       baseRange: stats.range,
       form: null,
       boss: !!(stats.mech && stats.mech.boss),
+      mass: stats.mass || 0,
+      immune: stats.immune || null,
+      hero: stats.heroSlug || null,          // Hero form (slug), see "Heroes and Champions"
+      champ: stats.champion ? 1 : 0,
+      actId: null,
+      boostT: 0, boostMult: 1, ccImmuneT: 0, guardT: 0, guardMult: 1, focusT: 0, overcharge: 0, cloakT: 0, burrowT: 0, invulnT: 0, tauntT: 0,
     };
     // Modifiers that apply to troops as they land (Eagle Eye range, Aegis shields)
     if (u.kind === 'troop') applyModToUnit(state, u, true);
@@ -2158,7 +2390,27 @@
   }
 
   /** Play a card. Returns { ok: true, units } or { ok: false, reason }. */
-  function deploy(state, side, cardId, x, y) {
+  // ─── 2v2 seats ──────────────────────────────────────────────────────────
+  // In a 2v2 match each side has two players: state.players[side] (seat 0) and state.mates[side]
+  // (seat 1). Everything a seat owns (hand, queue, elixir, cooldowns, evolution charge) is on its
+  // player object, so a seat-1 play simply runs with that object in place of seat 0's. Units and
+  // towers belong to the side (the team): allies never hurt each other and crowns are shared.
+  function withSeat(state, side, seat, fn) {
+    if (seat !== 1 || !state.mates || !state.mates[side]) return fn();
+    const main = state.players[side];
+    state.players[side] = state.mates[side];
+    try { return fn(); }
+    finally { state.mates[side] = state.players[side]; state.players[side] = main; }
+  }
+
+  function deploy(state, side, cardId, x, y, seat) {
+    if (seat === 1 && state.mates && state.mates[side]) {
+      return withSeat(state, side, 1, () => deployFor(state, side, cardId, x, y));
+    }
+    return deployFor(state, side, cardId, x, y);
+  }
+
+  function deployFor(state, side, cardId, x, y) {
     if (!state.running) return { ok: false, reason: 'Match is over' };
     if (choicePaused(state)) return { ok: false, reason: 'Choosing upgrades' };
     const p = state.players[side];
@@ -2180,9 +2432,10 @@
     if (!canDeploy(state, side, px, py, stats)) return { ok: false, reason: "Can't deploy there" };
 
     p.elixir = Math.max(0, p.elixir - cost);
+    p.elixirSpent += cost;
     p.cooldowns[cardId] = state.time + stats.deployCdScaled;
     p.cardsPlayed += 1;
-    state.playLog.push({ n: ++state.playSeq, owner: side, cardId, at: state.time, swap: state.swapNo });
+    state.playLog.push({ n: ++state.playSeq, owner: side, cardId, at: state.time, swap: state.swapNo, seat: p.seat || 0 });
     if (state.playLog.length > 40) state.playLog.shift();
     const form = p.size[cardId] || null;
 
@@ -2195,6 +2448,8 @@
       else cycle.charge = Math.min(cycle.need, cycle.charge + 1 + state.modFx.evoCharge);
     }
     let play = evolved ? evolvedStats(stats) : stats;
+    const heroDef = !evolved && p.hero && p.hero[cardId] ? heroOf(cardId) : null;
+    if (heroDef) play = { ...play, heroSlug: stats.slug };
     if (form) play = sizedStats(play, form);
     else if (state.modFx.grow && !stats.spell && !stats.building) play = sizedStats(play, 'grown');
     if (evolved) pushFx(state, { type: 'evolve', x: px, y: py, owner: side, cardId, name: play.evo.name });
@@ -2215,6 +2470,12 @@
     for (let i = 0; i < count; i++) {
       let sx = px;
       let sy = py;
+      // Twin Riders: the second rider takes the mirror spot in the other lane (if it's open ground)
+      const mirrorX = W - px;
+      if (stats.mech && stats.mech.splitLanes && i === 1 && Math.abs(mirrorX - px) > 2 && walkablePoint(state.nav, mirrorX, py, false)) {
+        units.push(spawnUnit(state, side, play, clamp(mirrorX, 0.4, W - 0.4), py, MATCH.deployTime + i * 0.05, cost / count));
+        continue;
+      }
       if (count > 1) {
         const ring = 0.45 + count * 0.1;
         const ang = (i / count) * Math.PI * 2 + 0.4;
@@ -2225,11 +2486,15 @@
       units.push(spawnUnit(state, side, play, clamp(sx, 0.4, W - 0.4), clamp(sy, 0.4, H - 0.4), MATCH.deployTime + tunnel + i * 0.05, cost / count));
     }
     if (form) units.forEach((u) => { u.form = form; });
+    if (p.seat) units.forEach((u) => { u.seat = p.seat; }); // 2v2: which teammate placed it
     // Swarm members of one play know each other (for pack mechanics like Scrap Rally)
     if (count > 1) units.forEach((u) => { u.pack = units[0].id; });
+    // Heroes and Champions bring an ability the player can trigger (state.acts)
+    if (heroDef) makeAct(state, side, play, units, heroDef.ability, heroDef.uses);
+    else if (play.champion) makeAct(state, side, play, units, play.champion, Infinity);
     if (stats.building) rebuildObstacles(state);
     cycleCard(state, p, cardId);
-    pushFx(state, { type: 'deploy', x: px, y: py, owner: side, r: count > 1 ? 1.4 : 1, cardId, cost, evo: evolved ? 1 : 0, form: form || undefined });
+    pushFx(state, { type: 'deploy', x: px, y: py, owner: side, r: count > 1 ? 1.4 : 1, cardId, cost, evo: evolved ? 1 : 0, hero: heroDef ? 1 : undefined, form: form || undefined });
     return { ok: true, units, evolved };
   }
 
@@ -2241,6 +2506,7 @@
 
   function castSpell(state, side, statsIn, x, y) {
     let stats = statsIn;
+    if (stats.proj === 'clone') { cloneTroops(state, side, x, y, stats.splash * (state.modFx.spellRadius || 1)); return; }
     if (state.modFx.spellRadius !== 1) stats = { ...stats, splash: r2(stats.splash * state.modFx.spellRadius) };
     const echo = state.rules.spellEcho;
     const evoSpell = spellEvoFx(stats);
@@ -2310,6 +2576,7 @@
   // Stun (or freeze) a troop, building or tower. Interrupts wind-ups, charges, dashes and ramp-ups.
   function stunEntity(e, dur0, freeze) {
     if (!e || e.hp <= 0 || !(dur0 > 0)) return;
+    if (e.ccImmuneT > 0) return; // Overclock
     const dur = e.boss ? dur0 * 0.5 : dur0; // bosses shrug off half of every stun and freeze
     e.stunT = Math.max(e.stunT || 0, dur);
     if (freeze) e.frozenT = Math.max(e.frozenT || 0, dur);
@@ -2373,8 +2640,10 @@
     }
   }
 
-  function knockBack(state, e, fromX, fromY, amount) {
+  function knockBack(state, e, fromX, fromY, amount0) {
     if (e.boss) return; // bosses can't be shoved around
+    if (e.kind !== 'troop' || immuneTo(e, 'knockback')) return;
+    const amount = amount0 * moveFactor(e); // mass: heavier troops are shoved less (see "Physics")
     let dx = e.x - fromX;
     let dy = e.y - fromY;
     const d = Math.hypot(dx, dy);
@@ -2491,7 +2760,7 @@
   }
 
   function setSlow(e, mult, dur) {
-    if (e.kind === 'tower') return;
+    if (e.kind === 'tower' || e.ccImmuneT > 0) return;
     e.slowMult = e.slowT > 0 ? Math.min(e.slowMult, mult) : mult;
     e.slowT = Math.max(e.slowT || 0, dur);
   }
@@ -2559,10 +2828,10 @@
         }
         case 'pull': {
           eachInZone(state, z, false, (e) => {
-            if (e.kind !== 'troop' || e.invuln || e.boss) return;
+            if (e.kind !== 'troop' || e.invuln || e.boss || immuneTo(e, 'pull')) return;
             const d = dist(e.x, e.y, z.x, z.y);
             if (d < 0.2) return;
-            const stepLen = Math.min(d - 0.1, z.pull * dt);
+            const stepLen = Math.min(d - 0.1, z.pull * moveFactor(e) * dt);
             if (moveEntity(state, e, e.x + ((z.x - e.x) / d) * stepLen, e.y + ((z.y - e.y) / d) * stepLen)) e.path = null;
           });
           const per = zoneTicks(z, dt);
@@ -2830,6 +3099,15 @@
     }
     // A boss guarded by its summons takes reduced damage until they fall
     if (target.boss && state.boss && state.boss.guard) amt *= target.mech.boss.guardMult;
+    if (target.guardT > 0) amt *= target.guardMult; // Hero Guardian's Fortress
+    // Blade Dancer: a ready parry blocks a melee troop's hit completely and sends it back
+    if (target.mech && target.mech.parry && source.melee && source.kind === 'troop' && !source.reflected && state.time >= (target.parryAt || 0)) {
+      target.parryAt = state.time + target.mech.parry.cd;
+      const attacker = state.byId.get(source.id);
+      if (attacker && attacker.hp > 0) applyDamage(state, { ...damageSource(target), reflected: true }, attacker, Math.min(amt, target.dmg * target.mech.parry.cap));
+      pushFx(state, { type: 'parry', x: target.x, y: target.y, owner: target.owner });
+      return 0;
+    }
     target.hitT = state.time;
     if (target.shield > 0) {
       // Shields soak the hit; whatever is left over when they break is lost
@@ -2990,6 +3268,7 @@
   // The moment an attack lands (end of wind-up). Melee hits instantly; ranged fires a projectile.
   function fireAttack(state, u, t) {
     let dmg = u.dmg * empowerMult(state, u);
+    if (u.focusT > 0) dmg *= 1.8; // Hero Ray Lance: Focus Fire
     let heavy = false;
     const m = u.mech;
     if (u.charging) { dmg *= 2; heavy = true; u.charging = false; u.runDist = 0; pushFx(state, { type: 'charge', x: t.x, y: t.y, owner: u.owner }); }
@@ -3006,6 +3285,12 @@
       if (em.pierceLine) { pierceLine(state, u, t, dmg); return; }
     }
 
+    // Harpoon Gunner: the hook drags a far-off troop in (on its cooldown)
+    if (m && m.hook && t.kind === 'troop' && state.time >= (u.hookAt || 0) && dist(u.x, u.y, t.x, t.y) >= m.hook.min) {
+      u.hookAt = state.time + m.hook.cd;
+      pullTo(state, t, u.x, u.y, m.hook.pull);
+      pushFx(state, { type: 'hook', x: u.x, y: u.y, x2: t.x, y2: t.y, owner: u.owner });
+    }
     // Ramp-up beam: hits instantly, harder the longer it has held this target
     if (m && m.ramp) {
       dmg *= 1 + 9 * Math.min(1, u.rampT / m.ramp);
@@ -3041,11 +3326,14 @@
       return;
     }
 
+    // Hero Volt Bug: Overcharge turns the next shots into 6-target chains with a stun
+    const oc = u.overcharge > 0;
+    if (oc) u.overcharge -= 1;
     launchProjectile(state, u, t, dmg, {
-      chain: u.special.includes('chain'),
+      chain: u.special.includes('chain') || oc,
       slow: m && m.slowOnHit,
-      chainN: em && em.chain ? em.chain.count : 0,
-      chainStun: em && em.chain ? em.chain.stunPrimary : 0,
+      chainN: oc ? 6 : em && em.chain ? em.chain.count : 0,
+      chainStun: oc ? 0.5 : em && em.chain ? em.chain.stunPrimary : 0,
       impactZone: em && em.impactZone,
       cluster: em && em.cluster,
     });
@@ -3060,7 +3348,7 @@
 
   // Slows and haste scale how fast a unit moves and attacks
   function timeScale(u) {
-    return (u.slowT > 0 ? u.slowMult : 1) * (u.hasteT > 0 ? u.hasteMult : 1) * (1 + (u.rally || 0));
+    return (u.slowT > 0 ? u.slowMult : 1) * (u.hasteT > 0 ? u.hasteMult : 1) * (1 + (u.rally || 0)) * (u.boostT > 0 ? u.boostMult : 1);
   }
 
   // How fast a unit's attack timers run right now (slow/haste/rally, timed modifiers, boss rage)
@@ -3102,6 +3390,8 @@
     if (u.frozenT > 0) u.frozenT -= dt;
     if (u.dashCd > 0) u.dashCd -= dt;
     if (u.diveCd > 0) u.diveCd -= dt;
+    tickAbilityStatus(u, dt);
+    if (u.burrowT > 0) { u.burrowT -= dt; u.vx = 0; u.vy = 0; return; } // Tunnel Strike: underground
     if (u.stunT > 0) {
       u.stunT -= dt;
       u.vx = 0;
@@ -3125,6 +3415,7 @@
       if (m.taunt) updateTaunt(state, u, dt);
       if (m.trap) updateTrap(state, u);
       if (m.boss) updateBoss(state, u, dt);
+      if (m.hatch) updateHatch(state, u, dt);
     }
     if (u.targets === 'none') return; // spawners, pumps and decoys never attack
 
@@ -3178,6 +3469,7 @@
     if (m && m.ramp) u.rampT = 0;
     if (m && m.dash && t && startDash(state, u, t)) return;
 
+    if (u.focusT > 0) { u.vx = 0; u.vy = 0; return; } // Focus Fire: planted
     if (!u.building && t) moveToward(state, u, t, dt, kMove);
     else if (!t && !u.building && state.obj) walkToObjective(state, u, dt, kMove);
     else if (!t && !u.building && state.rules.guard) holdGuardLine(state, u, dt, kMove);
@@ -3198,6 +3490,605 @@
     const k = Math.max(state.rules.knockOnHit, state.modFx.knock);
     if (!(k > 0) || t.kind !== 'troop' || t.air || t.hp <= 0 || t.invuln || t.boss) return;
     knockBack(state, t, fromX, fromY, k);
+  }
+
+  // ─── Heroes and Champions: abilities you trigger in battle (2026-11-20) ──
+  //
+  // Two kinds of card carry an ability the player activates mid-battle by paying elixir:
+  //   - Champions: their own rarity (champion cards in ARCHETYPES with `champion: <ability id>`).
+  //     At most one per deck, and only one of yours on the field at a time. Their ability recharges
+  //     (`cd`), so it can be used again and again while the Champion lives.
+  //   - Heroes: a special form of an existing card (HEROES, keyed by card slug), equipped per deck like
+  //     an Evolution. A Hero plays with the base card's stats at its level, glows gold, and its ability
+  //     can be used `uses` times per deploy (1 for every Hero).
+  // A play that brings an ability creates an "act" record (state.acts) bound to the units it spawned:
+  //   { id, owner, cardId, ability, units, lead, uses, readyAt, activeT, data }
+  // `activate(state, side, actId)` checks every rule (match running, owner, a living deployed lead,
+  // not stunned, uses left, recharged, the ability's own `can`, elixir) and only then pays and fires.
+  // Ability numbers derived from hp/dmg scale with the card's level like everything else.
+  //
+  // To add one: an entry in ABILITIES (start / optional tick, end, can, ai) and either a champion
+  // card with `champion: '<id>'` or a HEROES entry pointing at it. Tests: test/heroes.test.js.
+
+  const FORM_RULES = {
+    evoSlot: 1,        // holds an Evolution
+    heroSlot: 1,       // holds a Hero or a Champion
+    wildSlot: 1,       // holds any one of them
+    maxChampions: 2,   // champion cards per deck (they use the Hero slot, then the Wild slot)
+  };
+  // The most of each kind a deck can hold, given the slots above
+  const FORM_LIMITS = {
+    evo: FORM_RULES.evoSlot + FORM_RULES.wildSlot,
+    hero: FORM_RULES.heroSlot + FORM_RULES.wildSlot,
+    total: FORM_RULES.evoSlot + FORM_RULES.heroSlot + FORM_RULES.wildSlot,
+  };
+
+  const ABILITIES = {
+    // ── Champions ──
+    sentry: {
+      name: 'Deploy Sentry', icon: '🔩', cost: 2, cd: 14, kind: 'summon',
+      desc: 'Drops a Sentry turret beside the Gearwright. It shoots air and ground for 12 s.',
+      start(state, act, u) {
+        const spot = spawnSpot(state, u.x + (u.owner === 'A' ? 0 : 0), u.y + (u.owner === 'A' ? 0.9 : -0.9), false, 1.2, 1) || { x: u.x, y: u.y };
+        spawnToken(state, u.owner, 'sentrybot', spot.x, spot.y, u.level, 0.3);
+        rebuildObstacles(state);
+      },
+      ai: (state, act, u) => enemiesNear(state, u, 6) >= 1,
+    },
+    blink: {
+      name: 'Phase Step', icon: '🗡️', cost: 1, cd: 7, kind: 'strike',
+      desc: 'Blinks to the toughest enemy troop within 6 tiles and strikes it for 2.5x damage.',
+      can(state, act, u) { return blinkTarget(state, u) ? null : 'No enemy troop within 6 tiles'; },
+      start(state, act, u) {
+        const t = blinkTarget(state, u);
+        const ap = approachPoint(u, t);
+        if (moveEntity(state, u, ap.x, ap.y)) u.path = null;
+        u.targetId = t.id; u.locked = true; u.atkCd = u.cd;
+        applyDamage(state, damageSource(u), t, u.dmg * 2.5, true);
+        pushFx(state, { type: 'blink', x: u.px, y: u.py, x2: u.x, y2: u.y, owner: u.owner });
+      },
+      ai: (state, act, u) => { const t = blinkTarget(state, u); return !!t && t.hp > u.dmg * 2; },
+    },
+    thunderhead: {
+      name: 'Thunderhead', icon: '🌩️', cost: 2, cd: 15, dur: 3, kind: 'channel',
+      desc: 'A storm cloud follows the Storm Caller for 3 s, striking a random enemy within 5 tiles every 0.6 s for 1.5x damage and a short stun.',
+      start(state, act) { act.data.t = 0; },
+      tick(state, act, u, dt) {
+        act.data.t -= dt;
+        if (act.data.t > 0) return;
+        act.data.t = 0.6;
+        const pool = [];
+        queryHash(state, u.x, u.y, 5, (e) => { if (e.owner !== u.owner && e.hp > 0 && !e.hidden && dist(u.x, u.y, e.x, e.y) <= 5) pool.push(e); });
+        if (!pool.length) return;
+        pool.sort((a, b) => (a.id < b.id ? -1 : 1));
+        const e = pool[Math.floor(nextRandom(state) * pool.length)];
+        applyDamage(state, damageSource(u), e, u.dmg * 1.5 * (e.kind === 'tower' ? 0.4 : 1), true);
+        if (e.kind !== 'tower') stunEntity(e, 0.3, false);
+        pushFx(state, { type: 'strike', x: e.x, y: e.y, owner: u.owner });
+      },
+      ai: (state, act, u) => enemiesNear(state, u, 5) >= 2,
+    },
+    overclock: {
+      name: 'Overclock', icon: '🦾', cost: 2, cd: 14, dur: 5, kind: 'buff',
+      desc: 'For 5 s: +60% move and attack speed, and nothing can stun, slow or knock her back.',
+      start(state, act, u) { u.boostT = 5; u.boostMult = 1.6; u.ccImmuneT = 5; u.stunT = 0; u.frozenT = 0; u.slowT = 0; },
+      ai: (state, act, u) => { const t = u.targetId && state.byId.get(u.targetId); return !!t && t.kind !== 'troop' && edgeDist(u, t) < 4; },
+    },
+    swarmrelease: {
+      name: 'Swarm Release', icon: '🐝', cost: 1, cd: 4, kind: 'summon',
+      desc: 'Releases one bee for every Nectar she holds (up to 6). She gains Nectar whenever an enemy troop dies within 5 tiles of her.',
+      can(state, act) { return (act.data.nectar || 0) > 0 ? null : 'No Nectar yet'; },
+      start(state, act, u) {
+        const n = Math.min(6, act.data.nectar || 0);
+        for (let i = 0; i < n; i++) spawnToken(state, u.owner, 'hivebee', u.x + Math.cos(i * 1.05) * 0.6, u.y + Math.sin(i * 1.05) * 0.6, u.level, 0.1 + i * 0.05);
+        act.data.nectar = 0;
+      },
+      ai: (state, act) => (act.data.nectar || 0) >= 3,
+    },
+    undertow: {
+      name: 'Undertow', icon: '🌊', cost: 2, cd: 12, kind: 'control',
+      desc: 'Drags enemy ground troops within 4.5 tiles 2.5 tiles toward her (heavier troops move less) and slows them by 40% for 2 s.',
+      start(state, act, u) {
+        queryHash(state, u.x, u.y, 4.5, (e) => {
+          if (e.owner === u.owner || e.kind !== 'troop' || e.air || e.hp <= 0 || e.hidden || dist(u.x, u.y, e.x, e.y) > 4.5) return;
+          pullTo(state, e, u.x, u.y, 2.5);
+          setSlow(e, 0.6, 2);
+        });
+        pushFx(state, { type: 'undertow', x: u.x, y: u.y, r: 4.5, owner: u.owner });
+      },
+      ai: (state, act, u) => enemiesNear(state, u, 4.5, true) >= 2,
+    },
+    aegislink: {
+      name: 'Aegis Link', icon: '🛡️', cost: 2, cd: 16, kind: 'buff',
+      desc: 'Splits a shield worth 30% of his max health between himself and every allied troop within 4 tiles (at least 80 each).',
+      start(state, act, u) {
+        const allies = [];
+        queryHash(state, u.x, u.y, 4, (e) => { if (e.owner === u.owner && e.kind === 'troop' && e.hp > 0 && dist(u.x, u.y, e.x, e.y) <= 4) allies.push(e); });
+        if (!allies.includes(u)) allies.push(u);
+        const each = Math.max(80 * (u.lvlScale || 1), (u.hpMax * 0.3) / allies.length);
+        allies.forEach((e) => { e.shield = Math.max(e.shield || 0, Math.round(each)); e.shieldMax = Math.max(e.shieldMax || 0, e.shield); });
+        pushFx(state, { type: 'aegis', x: u.x, y: u.y, r: 4, owner: u.owner, pts: allies.map((e) => ({ x: r2(e.x), y: r2(e.y) })) });
+      },
+      ai: (state, act, u) => alliesNear(state, u, 4) >= 2 && enemiesNear(state, u, 5) >= 1,
+    },
+    rewind: {
+      name: 'Rewind', icon: '⌛', cost: 2, cd: 18, kind: 'heal',
+      desc: 'She and allied troops within 3.5 tiles go back to the health they had 3 s ago (if it was higher), and shake off stuns and slows.',
+      start(state, act, u) {
+        queryHash(state, u.x, u.y, 3.5, (e) => {
+          if (e.owner !== u.owner || e.kind !== 'troop' || e.hp <= 0 || dist(u.x, u.y, e.x, e.y) > 3.5) return;
+          const past = pastHp(state, e, 3);
+          if (past > e.hp) { e.hp = Math.min(e.hpMax, past); e.healedAt = state.time; }
+          e.stunT = 0; e.frozenT = 0; e.slowT = 0;
+        });
+        pushFx(state, { type: 'rewind', x: u.x, y: u.y, r: 3.5, owner: u.owner });
+      },
+      ai: (state, act, u) => {
+        let lost = 0;
+        queryHash(state, u.x, u.y, 3.5, (e) => { if (e.owner === u.owner && e.kind === 'troop' && e.hp > 0) lost += Math.max(0, pastHp(state, e, 3) - e.hp); });
+        return lost > u.hpMax * 0.5;
+      },
+    },
+
+    // ── Hero abilities (one use per deploy) ──
+    groundpound: {
+      name: 'Ground Pound', icon: '💥', cost: 2, kind: 'leap',
+      desc: 'Leaps onto the biggest group of enemy ground troops within 5 tiles: 2x damage in 1.8 tiles and a 1 s stun.',
+      can(state, act, u) { return clusterSpot(state, u, 5) ? null : 'No enemy troops within 5 tiles'; },
+      start(state, act, u) {
+        const c = clusterSpot(state, u, 5);
+        moveEntity(state, u, c.x, c.y); u.path = null;
+        const hit = splashDamage(state, damageSource(u), u.x, u.y, 1.8, u.dmg * 2, false);
+        hit.forEach((e) => { if (e.kind !== 'tower') stunEntity(e, 1, false); });
+        pushFx(state, { type: 'pound', x: u.x, y: u.y, r: 1.8, owner: u.owner });
+      },
+      ai: (state, act, u) => { const c = clusterSpot(state, u, 5); return !!c && c.n >= 2; },
+    },
+    smokescreen: {
+      name: 'Smoke Screen', icon: '💨', cost: 1, dur: 3, kind: 'buff',
+      desc: 'Vanishes in smoke for 3 s: can\'t be targeted and moves 50% faster.',
+      start(state, act, u) { u.hidden = true; u.cloakT = 3; setHaste(u, 1.5, 3); },
+      end(state, act, u) { u.hidden = false; u.cloakT = 0; },
+      ai: (state, act, u) => u.hp < u.hpMax * 0.7 && enemiesNear(state, u, 5) >= 1,
+    },
+    bombardment: {
+      name: 'Bombardment', icon: '🎇', cost: 2, kind: 'volley',
+      desc: 'Fires three shells at once at the three nearest enemies within 8 tiles (1.5x damage each).',
+      can(state, act, u) { return nearestEnemies(state, u, 8, 3, false).length ? null : 'Nothing within 8 tiles'; },
+      start(state, act, u) { nearestEnemies(state, u, 8, 3, false).forEach((e, i) => launchProjectile(state, u, e, u.dmg * 1.5, { style: 'shell', splash: 1.2, delay: i * 0.12 })); },
+      ai: (state, act, u) => nearestEnemies(state, u, 8, 3, false).length >= 2,
+    },
+    fortress: {
+      name: 'Fortress', icon: '🏰', cost: 2, dur: 4, kind: 'taunt',
+      desc: 'For 4 s: enemy troops within 4.5 tiles turn on the Guardian, and it takes 50% less damage.',
+      start(state, act, u) { u.guardT = 4; u.guardMult = 0.5; u.tauntT = 4; u.tauntR = 4.5; tauntNow(state, u); },
+      ai: (state, act, u) => enemiesNear(state, u, 4.5, true) >= 2,
+    },
+    overcharge: {
+      name: 'Overcharge', icon: '⚡', cost: 2, kind: 'empower',
+      desc: 'Its next 3 attacks chain to 6 targets and stun the first for 0.5 s.',
+      start(state, act, u) { u.overcharge = 3; },
+      ai: (state, act, u) => enemiesNear(state, u, 5) >= 3,
+    },
+    flarering: {
+      name: 'Flare Ring', icon: '🎆', cost: 2, kind: 'volley',
+      desc: 'Lobs six flares that land in a ring 2.5 tiles around it (full damage each, 1-tile splash).',
+      start(state, act, u) {
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          const p = { id: null, x: u.x + Math.cos(a) * 2.5, y: u.y + Math.sin(a) * 2.5, hp: 1 };
+          launchProjectile(state, u, p, u.dmg, { style: 'mortar', splash: 1.0, delay: i * 0.05 });
+        }
+      },
+      ai: (state, act, u) => enemiesNear(state, u, 3.5) >= 3,
+    },
+    tunnelstrike: {
+      name: 'Tunnel Strike', icon: '🕳️', cost: 2, dur: 1.2, kind: 'burrow',
+      desc: 'Burrows (untouchable) and surfaces at the nearest enemy building or tower within 8 tiles, hitting it for 1.5x.',
+      can(state, act, u) { return burrowTarget(state, u) ? null : 'No enemy building within 8 tiles'; },
+      start(state, act, u) { const t = burrowTarget(state, u); act.data.target = t.id; u.hidden = true; u.invuln = true; u.burrowT = 1.2; },
+      end(state, act, u) {
+        u.hidden = false; u.invuln = false; u.burrowT = 0;
+        const t = state.byId.get(act.data.target);
+        if (!t || t.hp <= 0) return;
+        const ap = approachPoint(u, t);
+        if (walkablePoint(state.nav, ap.x, ap.y, true)) { u.x = ap.x; u.y = ap.y; u.path = null; }
+        u.targetId = t.id; u.locked = true; u.atkCd = u.cd;
+        applyDamage(state, damageSource(u), t, u.dmg * 1.5, true);
+        pushFx(state, { type: 'popup', x: u.x, y: u.y, owner: u.owner });
+      },
+      ai: (state, act, u) => !!burrowTarget(state, u) && enemiesNear(state, u, 3, true) >= 1,
+    },
+    focusfire: {
+      name: 'Focus Fire', icon: '🎯', cost: 2, dur: 5, kind: 'stance',
+      desc: 'Plants itself for 5 s: +3 range and 1.8x damage, but it can\'t move.',
+      start(state, act, u) { u.focusT = 5; u.range = u.baseRange + 3; u.sight = Math.max(u.sight, u.range + 1.5); },
+      end(state, act, u) { u.focusT = 0; u.range = u.baseRange; },
+      ai: (state, act, u) => nearestEnemies(state, u, u.baseRange + 3, 1, true).length > 0,
+    },
+    secondwind: {
+      name: 'Second Wind', icon: '🐗', cost: 1, kind: 'heal',
+      desc: 'Heals 35% of its health and its next hit is a full charge again.',
+      start(state, act, u) { healEntity(state, u, u.hpMax * 0.35); u.charging = true; u.runDist = 99; },
+      ai: (state, act, u) => u.hp < u.hpMax * 0.5,
+    },
+    rebuild: {
+      name: 'Rebuild', icon: '🔧', cost: 2, kind: 'revive',
+      desc: 'Every fallen member of the pack is rebuilt at full health next to a survivor.',
+      can(state, act) { return act.fallen && act.fallen.length ? null : 'Nobody to rebuild'; },
+      start(state, act, u) {
+        const stats = act.stats;
+        act.fallen.forEach((f, i) => {
+          const spot = spawnSpot(state, u.x, u.y, false, 1.0, i + 1) || { x: u.x, y: u.y };
+          const n = spawnUnit(state, u.owner, stats, spot.x, spot.y, 0.4 + i * 0.1, 0);
+          n.pack = u.pack; n.hero = u.hero;
+          act.units.push(n.id);
+        });
+        act.fallen = [];
+      },
+      ai: (state, act) => (act.fallen || []).length >= 2,
+    },
+    fieldhospital: {
+      name: 'Field Hospital', icon: '⛑️', cost: 2, kind: 'zone',
+      desc: 'A healing field (3 tiles) for 5 s that restores allied troops and buildings, 3x its own health in total.',
+      start(state, act, u) { makeZone(state, { kind: 'heal', owner: u.owner, cardId: u.cardId, x: u.x, y: u.y, r: 3, dur: 5, tick: 0.5, total: u.hpMax * 3 * 0.1 }); },
+      ai: (state, act, u) => { let hurt = 0; queryHash(state, u.x, u.y, 3, (e) => { if (e.owner === u.owner && e.kind !== 'tower' && e.hp > 0 && e.hp < e.hpMax * 0.7) hurt++; }); return hurt >= 2; },
+    },
+    shieldbash: {
+      name: 'Shield Bash', icon: '🛡️', cost: 1, kind: 'dash',
+      desc: 'Rams 3 tiles forward: 1.5x damage and a hard shove to every enemy ground troop in the way, and its shield comes back.',
+      start(state, act, u) {
+        const t = u.targetId && state.byId.get(u.targetId);
+        const ang = t ? Math.atan2(t.y - u.y, t.x - u.x) : u.face;
+        const hit = new Set();
+        for (let s = 0; s < 6; s++) {
+          const nx = u.x + Math.cos(ang) * 0.5;
+          const ny = u.y + Math.sin(ang) * 0.5;
+          queryHash(state, nx, ny, 1.1, (e) => {
+            if (hit.has(e.id) || e.owner === u.owner || e.kind !== 'troop' || e.air || e.hp <= 0 || e.hidden) return;
+            if (dist(nx, ny, e.x, e.y) - e.radius > 0.8) return;
+            hit.add(e.id);
+            applyDamage(state, damageSource(u), e, u.dmg * 1.5, true);
+            knockBack(state, e, u.x, u.y, 1.6);
+          });
+          if (!moveEntity(state, u, nx, ny)) break;
+        }
+        u.path = null;
+        if (u.shieldMax) u.shield = u.shieldMax;
+        pushFx(state, { type: 'charge', x: u.x, y: u.y, owner: u.owner });
+      },
+      ai: (state, act, u) => enemiesNear(state, u, 3, true) >= 2 || (u.shieldMax > 0 && u.shield <= 0),
+    },
+    blizzard: {
+      name: 'Blizzard', icon: '🌨️', cost: 2, kind: 'control',
+      desc: 'Freezes every enemy within 2.5 tiles of its target for 2 s and hits them for its damage.',
+      can(state, act, u) { return u.targetId && state.byId.get(u.targetId) ? null : 'No target'; },
+      start(state, act, u) {
+        const t = state.byId.get(u.targetId);
+        const hit = splashDamage(state, damageSource(u), t.x, t.y, 2.5, u.dmg, true);
+        hit.forEach((e) => stunEntity(e, 2, true));
+        pushFx(state, { type: 'freeze', x: t.x, y: t.y, r: 2.5, owner: u.owner });
+      },
+      ai: (state, act, u) => { const t = u.targetId && state.byId.get(u.targetId); return !!t && enemiesAround(state, u.owner, t.x, t.y, 2.5) >= 2; },
+    },
+    spincycle: {
+      name: 'Spin Cycle', icon: '🌀', cost: 2, dur: 2, kind: 'channel',
+      desc: 'Spins its blade for 2 s, hitting every enemy ground troop within 2.5 tiles four times.',
+      start(state, act) { act.data.t = 0; },
+      tick(state, act, u, dt) {
+        act.data.t -= dt;
+        if (act.data.t > 0) return;
+        act.data.t = 0.5;
+        splashDamage(state, damageSource(u), u.x, u.y, 2.5, u.dmg * 0.6, false);
+      },
+      ai: (state, act, u) => enemiesNear(state, u, 2.5, true) >= 2,
+    },
+    capacitordump: {
+      name: 'Capacitor Dump', icon: '🔋', cost: 2, kind: 'blast',
+      desc: 'Dumps its charge at once: 1.5x damage in 3 tiles around itself and a 0.5 s stun; its next blast starts charging again.',
+      start(state, act, u) {
+        const hit = splashDamage(state, damageSource(u), u.x, u.y, 3, u.dmg * 1.5, false);
+        hit.forEach((e) => { if (e.kind !== 'tower') stunEntity(e, 0.5, false); });
+        u.atkCd = u.cd;
+      },
+      ai: (state, act, u) => enemiesNear(state, u, 3, true) >= 2,
+    },
+    spectralcharge: {
+      name: 'Spectral Charge', icon: '👻', cost: 2, kind: 'dash',
+      desc: 'Charges 6 tiles straight ahead, untouchable, cutting every enemy ground troop it passes for 1.5x.',
+      start(state, act, u) {
+        const t = u.targetId && state.byId.get(u.targetId);
+        const ang = t ? Math.atan2(t.y - u.y, t.x - u.x) : u.face;
+        const hit = new Set();
+        const sx = u.x;
+        const sy = u.y;
+        for (let s = 0; s < 12; s++) {
+          if (!moveEntity(state, u, u.x + Math.cos(ang) * 0.5, u.y + Math.sin(ang) * 0.5)) break;
+          queryHash(state, u.x, u.y, 1.2, (e) => {
+            if (hit.has(e.id) || e.owner === u.owner || e.kind !== 'troop' || e.air || e.hp <= 0 || e.hidden) return;
+            if (dist(u.x, u.y, e.x, e.y) - e.radius > 0.7) return;
+            hit.add(e.id);
+            applyDamage(state, damageSource(u), e, u.dmg * 1.5, true);
+          });
+        }
+        u.path = null;
+        u.invuln = true; u.invulnT = 0.4;
+        pushFx(state, { type: 'blink', x: sx, y: sy, x2: u.x, y2: u.y, owner: u.owner });
+      },
+      ai: (state, act, u) => enemiesNear(state, u, 4, true) >= 2,
+    },
+    rallycry: {
+      name: 'Rally Cry', icon: '🦅', cost: 1, kind: 'buff',
+      desc: 'Every hawk of the flock heals half its health and flies 30% faster for 3 s.',
+      start(state, act) {
+        act.units.forEach((id) => { const e = state.byId.get(id); if (e && e.hp > 0) { e.hp = Math.min(e.hpMax, e.hp + e.hpMax * 0.5); e.healedAt = state.time; setHaste(e, 1.3, 3); } });
+      },
+      ai: (state, act) => act.units.some((id) => { const e = state.byId.get(id); return e && e.hp > 0 && e.hp < e.hpMax * 0.5; }),
+    },
+    raisethedead: {
+      name: 'Raise the Dead', icon: '💀', cost: 2, kind: 'summon',
+      desc: 'Three skeletons climb out of the crypt at once.',
+      start(state, act, u) {
+        for (let i = 0; i < 3; i++) {
+          const spot = spawnSpot(state, u.x, u.y + (u.owner === 'A' ? -1 : 1), false, 1.2, i + 1);
+          if (spot) spawnToken(state, u.owner, 'cryptskel', spot.x, spot.y, u.level, 0.2 + i * 0.05);
+        }
+      },
+      ai: (state, act, u) => enemiesNear(state, u, 6, true) >= 1,
+    },
+  };
+
+  // Hero forms of existing cards: the card's own stats, a gold look, and one ability use per deploy
+  const HEROES = {
+    brawler: { name: 'Hero Brawler', ability: 'groundpound', uses: 1 },
+    scout: { name: 'Hero Scout', ability: 'smokescreen', uses: 1 },
+    siege: { name: 'Hero Siege', ability: 'bombardment', uses: 1 },
+    guardian: { name: 'Hero Guardian', ability: 'fortress', uses: 1 },
+    voltbug: { name: 'Hero Volt Bug', ability: 'overcharge', uses: 1 },
+    flarepod: { name: 'Hero Flare Pod', ability: 'flarering', uses: 1 },
+    drillcat: { name: 'Hero Drill Cat', ability: 'tunnelstrike', uses: 1 },
+    raylance: { name: 'Hero Ray Lance', ability: 'focusfire', uses: 1 },
+    ramhog: { name: 'Hero Ram Hog', ability: 'secondwind', uses: 1 },
+    junkpack: { name: 'Hero Junk Pack', ability: 'rebuild', uses: 1 },
+    medicbot: { name: 'Hero Medic Bot', ability: 'fieldhospital', uses: 1 },
+    shieldknight: { name: 'Hero Shield Knight', ability: 'shieldbash', uses: 1 },
+    cryocaster: { name: 'Hero Cryo Caster', ability: 'blizzard', uses: 1 },
+    boomerang: { name: 'Hero Boomerang Bot', ability: 'spincycle', uses: 1 },
+    teslatank: { name: 'Hero Tesla Tank', ability: 'capacitordump', uses: 1 },
+    phantomrider: { name: 'Hero Phantom Rider', ability: 'spectralcharge', uses: 1 },
+    hawkstrike: { name: 'Hero Hawk Strike', ability: 'rallycry', uses: 1 },
+    bonecrypt: { name: 'Hero Bone Crypt', ability: 'raisethedead', uses: 1 },
+  };
+
+  function heroOf(cardId) {
+    const c = CARD_MAP[cardId];
+    return c && !c.token ? HEROES[c.slug] || null : null;
+  }
+  function isChampion(cardId) { const c = CARD_MAP[cardId]; return !!(c && c.champion); }
+
+  // ── Small queries the abilities share ──
+  function enemiesNear(state, u, r, groundOnly) {
+    let n = 0;
+    queryHash(state, u.x, u.y, r, (e) => { if (e.owner !== u.owner && e.kind === 'troop' && e.hp > 0 && !e.hidden && (!groundOnly || !e.air) && dist(u.x, u.y, e.x, e.y) <= r) n++; });
+    return n;
+  }
+  function enemiesAround(state, owner, x, y, r) {
+    let n = 0;
+    queryHash(state, x, y, r, (e) => { if (e.owner !== owner && e.kind === 'troop' && e.hp > 0 && !e.hidden && dist(x, y, e.x, e.y) <= r) n++; });
+    return n;
+  }
+  function alliesNear(state, u, r) {
+    let n = 0;
+    queryHash(state, u.x, u.y, r, (e) => { if (e.owner === u.owner && e !== u && e.kind === 'troop' && e.hp > 0 && dist(u.x, u.y, e.x, e.y) <= r) n++; });
+    return n;
+  }
+  function nearestEnemies(state, u, r, n, any) {
+    const list = [];
+    queryHash(state, u.x, u.y, r, (e) => {
+      if (e.owner === u.owner || e.hp <= 0 || e.hidden) return;
+      if (!any && e.air && u.targets !== 'any') return;
+      const d = e.kind === 'tower' ? boxDist(u.x, u.y, e) : dist(u.x, u.y, e.x, e.y);
+      if (d <= r) list.push({ e, d });
+    });
+    return list.sort((a, b) => a.d - b.d || (a.e.id < b.e.id ? -1 : 1)).slice(0, n).map((o) => o.e);
+  }
+  function blinkTarget(state, u) {
+    let best = null;
+    queryHash(state, u.x, u.y, 6, (e) => {
+      if (e.owner === u.owner || e.kind !== 'troop' || e.hp <= 0 || e.hidden || e.air || e.invuln || dist(u.x, u.y, e.x, e.y) > 6) return;
+      if (!best || e.hp > best.hp || (e.hp === best.hp && e.id < best.id)) best = e;
+    });
+    return best;
+  }
+  function burrowTarget(state, u) {
+    let best = null;
+    let bd = Infinity;
+    const consider = (e) => {
+      if (e.owner === u.owner || e.hp <= 0 || e.hidden) return;
+      if (e.kind !== 'tower' && !e.building) return;
+      const d = e.kind === 'tower' ? boxDist(u.x, u.y, e) : dist(u.x, u.y, e.x, e.y);
+      if (d <= 8 && d < bd) { bd = d; best = e; }
+    };
+    state.towers.forEach(consider);
+    state.units.forEach(consider);
+    return best;
+  }
+  // Centre of the densest group of enemy ground troops in reach (walkable, so a leap can land)
+  function clusterSpot(state, u, reach) {
+    const foes = [];
+    queryHash(state, u.x, u.y, reach, (e) => { if (e.owner !== u.owner && e.kind === 'troop' && !e.air && e.hp > 0 && !e.hidden && dist(u.x, u.y, e.x, e.y) <= reach) foes.push(e); });
+    let best = null;
+    foes.forEach((f) => {
+      const n = foes.filter((o) => dist(o.x, o.y, f.x, f.y) <= 1.8).length;
+      if ((!best || n > best.n) && walkablePoint(state.nav, f.x, f.y, false)) best = { x: f.x, y: f.y, n };
+    });
+    return best;
+  }
+  function tauntNow(state, u) {
+    queryHash(state, u.x, u.y, u.tauntR, (e) => {
+      if (e.owner === u.owner || e.kind !== 'troop' || e.hp <= 0 || !canTarget(e, u) || edgeDist(e, u) > u.tauntR) return;
+      e.targetId = u.id; e.locked = true; e.retargetT = 0.5; e.path = null;
+    });
+    pushFx(state, { type: 'taunt', x: u.x, y: u.y, owner: u.owner, r: u.tauntR });
+  }
+  // Health history for Rewind: sampled every 0.5 s, kept for 4 s, only while a Rewind is in play
+  function recordHpHistory(state) {
+    if (!state.acts.some((a) => a.ability === 'rewind')) return;
+    if (state.time - (state.hpHistT || -9) < 0.5 - TIME_EPS) return;
+    state.hpHistT = state.time;
+    for (const u of state.units) {
+      if (u.kind !== 'troop' || u.hp <= 0) continue;
+      (u.hpHist = u.hpHist || []).push([state.time, u.hp]);
+      if (u.hpHist.length > 9) u.hpHist.shift();
+    }
+  }
+  function pastHp(state, u, ago) {
+    const h = u.hpHist;
+    if (!h || !h.length) return u.hp;
+    const want = state.time - ago;
+    let best = h[0];
+    for (const s of h) if (s[0] <= want + TIME_EPS) best = s;
+    return best[1];
+  }
+
+  // ── Acts: one per ability-carrying play ──
+  function makeAct(state, side, stats, units, abilityId, uses) {
+    const def = ABILITIES[abilityId];
+    if (!def || !units.length) return null;
+    const act = {
+      id: `a${state.nextId++}`, owner: side, cardId: stats.id, ability: abilityId,
+      units: units.map((u) => u.id), lead: units[0].id,
+      uses: uses == null ? Infinity : uses, readyAt: state.time + MATCH.deployTime,
+      activeT: 0, data: {}, fallen: [], stats, champion: !!stats.champion,
+    };
+    state.acts.push(act);
+    units.forEach((u) => { u.actId = act.id; });
+    return act;
+  }
+
+  function actLead(state, act) {
+    let u = state.byId.get(act.lead);
+    if (u && u.hp > 0) return u;
+    // The lead fell: any living unit of the play carries on (swarm Heroes)
+    for (const id of act.units) { const o = state.byId.get(id); if (o && o.hp > 0) { act.lead = id; return o; } }
+    return null;
+  }
+
+  /** Why this act can't fire right now (null = it can). Pure: changes nothing. */
+  function actBlocked(state, side, act) {
+    if (!state.running) return 'Match is over';
+    if (choicePaused(state)) return 'Choosing upgrades';
+    if (!act || act.owner !== side) return 'No such ability';
+    const u = actLead(state, act);
+    if (!u) return 'Its unit is gone';
+    if (u.deployT > 0) return 'Still landing';
+    if (u.stunT > 0) return 'Stunned';
+    if (act.uses <= 0) return 'Already used';
+    if (act.activeT > 0) return 'Already active';
+    if (act.readyAt > state.time + TIME_EPS) return 'Recharging';
+    const def = ABILITIES[act.ability];
+    const why = def.can ? def.can(state, act, u) : null;
+    if (why) return why;
+    const p = state.players[side];
+    if (p.elixir + 1e-9 < def.cost) return 'Not enough elixir';
+    return null;
+  }
+
+  /** Trigger an ability. All checks first; elixir, uses and the effect are applied together. */
+  function activate(state, side, actId) {
+    const act = state.acts.find((a) => a.id === actId);
+    const why = actBlocked(state, side, act);
+    if (why) return { ok: false, reason: why };
+    const def = ABILITIES[act.ability];
+    const u = actLead(state, act);
+    const p = state.players[side];
+    p.elixir = Math.max(0, p.elixir - def.cost);
+    p.elixirSpent += def.cost;
+    p.abilitiesUsed = (p.abilitiesUsed || 0) + 1;
+    act.uses -= 1;
+    act.readyAt = state.time + (def.cd || 0);
+    act.activeT = def.dur || 0;
+    act.used = (act.used || 0) + 1;
+    // Visible to the other side like a spell: counts toward the AI's elixir estimate
+    state.castLog.push({ seq: state.nextId++, owner: side, cost: def.cost, cardId: act.cardId, ability: act.ability });
+    if (state.castLog.length > 24) state.castLog.shift();
+    def.start(state, act, u);
+    pushFx(state, { type: 'ability', x: u.x, y: u.y, owner: side, ability: act.ability, name: def.name, icon: def.icon, cardId: act.cardId });
+    return { ok: true, act: act.id };
+  }
+
+  function updateActs(state, dt) {
+    recordHpHistory(state);
+    for (const act of state.acts) {
+      const u = actLead(state, act);
+      if (act.activeT > 0) {
+        act.activeT -= dt;
+        const def = ABILITIES[act.ability];
+        if (u && def.tick) def.tick(state, act, u, dt);
+        if (act.activeT <= TIME_EPS) { act.activeT = 0; if (u && def.end) def.end(state, act, u); }
+      }
+    }
+    // Acts whose units are all gone are dropped (an ending effect already ran or never will)
+    state.acts = state.acts.filter((a) => a.units.some((id) => { const o = state.byId.get(id); return o && o.hp > 0; }));
+  }
+
+  // Unit-level timers the abilities set (ticked from updateUnit)
+  function tickAbilityStatus(u, dt) {
+    if (u.boostT > 0) u.boostT -= dt;
+    if (u.ccImmuneT > 0) u.ccImmuneT -= dt;
+    if (u.guardT > 0) u.guardT -= dt;
+    if (u.invulnT > 0) { u.invulnT -= dt; if (u.invulnT <= 0 && !u.dashing) u.invuln = false; }
+    if (u.cloakT > 0) { u.cloakT -= dt; }
+    if (u.tauntT > 0) u.tauntT -= dt;
+  }
+
+  // A death that matters to an act: pack members to rebuild, Nectar for a nearby Hive Mother
+  function actsOnDeath(state, dead) {
+    if (dead.actId) {
+      const act = state.acts.find((a) => a.id === dead.actId);
+      if (act && act.ability === 'rebuild' && act.uses > 0) act.fallen.push(dead.id);
+    }
+    if (dead.kind !== 'troop') return;
+    for (const act of state.acts) {
+      if (act.ability !== 'swarmrelease' || act.owner === dead.owner) continue;
+      const u = actLead(state, act);
+      if (u && dist(u.x, u.y, dead.x, dead.y) <= 5) act.data.nectar = Math.min(6, (act.data.nectar || 0) + 1);
+    }
+  }
+
+  // The AI uses abilities when its rule for that ability says the moment is right, and it can afford it
+  function aiAbilities(state, brain) {
+    const side = brain.side;
+    const p = state.players[side];
+    for (const act of state.acts) {
+      if (act.owner !== side || actBlocked(state, side, act)) continue;
+      const def = ABILITIES[act.ability];
+      const u = actLead(state, act);
+      if (def.ai && def.ai(state, act, u) && brain.rand() < 0.6) return activate(state, side, act.id);
+    }
+    return null;
+  }
+
+  // ─── Physics: mass, knockback and pull resistance (2026-11-20) ───────────
+  //
+  // Every unit has a normalized gameplay mass (a simulation value, not a real-world weight): light
+  // 1, medium 2, heavy 4, huge 8. Shoves and pulls are scaled by sqrt(2 / mass), so a medium troop
+  // moves exactly as before, a light one ~1.4x as far, a heavy one ~0.7x, a huge one 0.5x.
+  // Cards can set `mass` and `immune: ['knockback', 'pull', 'root']` in ARCHETYPES. Buildings and
+  // towers never move; bosses stay immune as before.
+  function massOf(e) {
+    if (e.mass) return e.mass;
+    const r = e.radius || 0.4;
+    return r <= 0.4 ? 1 : r <= 0.6 ? 2 : r <= 0.8 ? 4 : 8;
+  }
+  function moveFactor(e) { return Math.sqrt(2 / massOf(e)); }
+  function immuneTo(e, what) { return !!(e.boss || (e.immune && e.immune.includes(what)) || (e.ccImmuneT > 0 && what !== 'root')); }
+  function pullTo(state, e, x, y, amount) {
+    if (e.kind !== 'troop' || immuneTo(e, 'pull') || e.invuln) return;
+    const d = dist(e.x, e.y, x, y);
+    if (d < 0.3) return;
+    const len = Math.min(d - 0.25, amount * moveFactor(e));
+    if (moveEntity(state, e, e.x + ((x - e.x) / d) * len, e.y + ((y - e.y) / d) * len)) e.path = null;
   }
 
   // ─── Evolution mechanics ─────────────────────────────────────────────────
@@ -3356,11 +4247,11 @@
     u.genT += dt;
     if (u.genT < g.every) return;
     u.genT -= g.every;
-    giveElixir(state, u.owner, g.amount, u.x, u.y);
+    giveElixir(state, u.owner, g.amount, u.x, u.y, u.seat);
   }
 
-  function giveElixir(state, side, amount, x, y) {
-    const p = state.players[side];
+  function giveElixir(state, side, amount, x, y, seat) {
+    const p = seat === 1 && state.mates && state.mates[side] ? state.mates[side] : state.players[side];
     if (!p) return;
     p.elixir = clamp(p.elixir + amount, 0, state.rules.maxElixir);
     pushFx(state, { type: 'elixir', x, y, owner: side, amt: amount });
@@ -3402,6 +4293,38 @@
       e.retargetT = 0;
     });
     pushFx(state, { type: 'taunt', x: u.x, y: u.y, owner: u.owner, r: u.mech.taunt });
+  }
+
+  // Ember Egg: hatches its card after `after` seconds unless destroyed first
+  function updateHatch(state, u, dt) {
+    u.hatchT = (u.hatchT || 0) + dt;
+    if (u.hatchT < u.mech.hatch.after) return;
+    u.hp = 0;
+    u.hatched = true;
+    spawnToken(state, u.owner, u.mech.hatch.card, u.x, u.y, u.level, 0.3);
+    pushFx(state, { type: 'evolve', x: u.x, y: u.y, owner: u.owner, cardId: u.mech.hatch.card, small: 1 });
+  }
+
+  // Echo Field: copy the caster's troops in the circle (1 HP, same damage); copies are never copied
+  const CLONE_CAP = 10;
+  function cloneTroops(state, side, x, y, r) {
+    const pick = [];
+    queryHash(state, x, y, r, (e) => {
+      if (e.owner !== side || e.kind !== 'troop' || e.hp <= 0 || e.clone || e.boss || e.deployT > 0) return;
+      if (dist(x, y, e.x, e.y) - e.radius > r) return;
+      pick.push(e);
+    });
+    pick.sort((a, b) => (a.id < b.id ? -1 : 1));
+    const chosen = pick.slice(0, CLONE_CAP);
+    chosen.forEach((e, i) => {
+      const stats = getCardStatsAtLevel(e.cardId, e.level, false, 0);
+      if (!stats) return;
+      const off = spawnSpot(state, e.x + 0.6, e.y, e.air, 0.9, i + 1) || { x: e.x, y: e.y };
+      const c = spawnUnit(state, side, { ...stats, hpScaled: 1, mech: null }, off.x, off.y, 0.2, 0);
+      c.hpMax = 1; c.hp = 1; c.clone = true; c.dmg = e.dmg; c.evo = e.evo; c.em = e.em;
+      if (e.hero) c.hero = e.hero;
+    });
+    pushFx(state, { type: 'aegis', x, y, r, owner: side, pts: chosen.map((e) => ({ x: r2(e.x), y: r2(e.y) })) });
   }
 
   // Dashers leap at targets a few tiles away, untouchable while dashing, and land a double hit
@@ -3631,6 +4554,12 @@
     if (t.frozenT > 0) t.frozenT -= dt;
     if (t.stunT > 0) { t.stunT -= dt; return; }
     t.atkCd -= dt * state.modFx.towerAtk;
+    const tt = t.troop ? TOWER_TROOPS[t.troop] : null;
+    if (tt && tt.ammo && t.ammo < tt.ammo.max) {
+      t.reloadT += dt;
+      if (t.reloadT >= tt.ammo.reload) { t.reloadT -= tt.ammo.reload; t.ammo += 1; }
+    }
+    if (tt && tt.heal && t.hp > 0) towerHeal(state, t, tt.heal, dt);
     if (!t.active) return;
     let target = t.targetId ? state.byId.get(t.targetId) : null;
     const valid = (e) => e && e.hp > 0 && e.owner !== t.owner && e.kind !== 'tower' && !e.hidden && dist(t.x, t.y, e.x, e.y) - e.radius <= t.range;
@@ -3645,10 +4574,30 @@
     }
     t.targetId = target ? target.id : null;
     if (target && t.atkCd <= TIME_EPS) {
+      if (tt && tt.ammo) {
+        if (t.ammo < 1) return; // out of knives: wait for a reload (reloading never stops)
+        t.ammo -= 1;
+      }
       t.atkCd = t.cd;
       t.lastAtkT = state.time;
-      launchProjectile(state, t, target, t.dmg, { style: t.tower === 'king' ? 'bolt' : 'arrow', splash: 0 });
+      launchProjectile(state, t, target, t.dmg, { style: t.tower === 'king' ? 'bolt' : tt ? tt.proj : 'arrow', splash: 0 });
     }
+  }
+
+  // Field Medic: a timed heal on the most hurt allied troop in the tower's range
+  function towerHeal(state, t, cfg, dt) {
+    t.healT -= dt;
+    if (t.healT > 0) return;
+    let best = null;
+    queryHash(state, t.x, t.y, t.range, (e) => {
+      if (e.owner !== t.owner || e.kind !== 'troop' || e.hp <= 0 || e.hp >= e.hpMax) return;
+      if (dist(t.x, t.y, e.x, e.y) > t.range) return;
+      if (!best || e.hp / e.hpMax < best.hp / best.hpMax) best = e;
+    });
+    if (!best) { t.healT = 0.5; return; } // nobody hurt: look again shortly
+    t.healT = cfg.every;
+    healEntity(state, best, best.hpMax * cfg.pct);
+    pushFx(state, { type: 'towerHeal', x: t.x, y: t.y, x2: best.x, y2: best.y, owner: t.owner });
   }
 
   // ─── Projectiles ─────────────────────────────────────────────────────────
@@ -4030,6 +4979,7 @@
         if (u.building) navDirty = true;
         pushFx(state, { type: 'death', x: u.x, y: u.y, owner: u.owner, air: u.air, big: u.radius >= 0.6 || u.building, cardId: u.cardId });
         onUnitKilled(state, u);
+        actsOnDeath(state, u);
         if (u.special.includes('deathBomb') && !u.kamikazed) {
           splashDamage(state, damageSource(u), u.x, u.y, 1.5, u.dmg * 0.6, false);
         }
@@ -4220,6 +5170,8 @@
     ['A', 'B'].forEach((side) => {
       const p = state.players[side];
       p.elixir = state.rules.infiniteElixir ? maxElixir : clamp(p.elixir + elixirRate(state, side) * dt, 0, maxElixir);
+      const mate = state.mates && state.mates[side];
+      if (mate) mate.elixir = state.rules.infiniteElixir ? maxElixir : clamp(mate.elixir + elixirRate(state, side) * dt, 0, maxElixir);
     });
     if (state.rules.announceStages) {
       // Ramp-Up: say so whenever the elixir rate steps up
@@ -4240,6 +5192,7 @@
     buildHash(state);
     resolveCollisions(state);
     for (const t of state.towers) updateTower(state, t, dt);
+    updateActs(state, dt);
     updateZones(state, dt);
     updateProjectiles(state, dt);
     updateHill(state, dt);
@@ -4488,6 +5441,7 @@
         cooldownsRemaining,
         dmg: Math.round(p.damageDealt),
         played: p.cardsPlayed,
+        spent: p.elixirSpent,
         evoPlayed: p.evoPlayed,
         // Evolution charge per equipped card: [charge, need]. Both players see both (like the real game).
         evo: Object.fromEntries(Object.keys(p.evo).map((id) => [id, [p.evo[id].charge, p.evo[id].need]])),
@@ -4498,6 +5452,8 @@
         lvl: r.eventId ? Object.fromEntries(p.hand.map((id) => [id, p.cards[id] ? p.cards[id].level : 1])) : undefined,
         kills: p.kills,
         hill: p.hillCrowns || undefined,
+        // Hero forms equipped in this deck (cards that come out as Heroes)
+        hero: Object.keys(p.hero || {}).length ? Object.keys(p.hero) : undefined,
       };
     };
     const r = state.rules;
@@ -4518,8 +5474,20 @@
       obj: objectiveSnapshot(state),
       playsLeft: r.playLimit ? { A: r.playLimit.A ? Math.max(0, r.playLimit.A - state.players.A.cardsPlayed) : null, B: r.playLimit.B ? Math.max(0, r.playLimit.B - state.players.B.cardsPlayed) : null } : undefined,
       pile: r.gambit ? { A: state.players.A.queue.length, B: state.players.B.queue.length } : undefined,
+      mates: state.mates ? { A: player(state.mates.A), B: player(state.mates.B) } : undefined,
       ev: eventSnapshot(state),
       chaos: chaosSnapshot(state),
+      // Hero/Champion abilities in play: everything a client needs for its ability buttons
+      acts: state.acts.length ? state.acts.map((a) => {
+        const def = ABILITIES[a.ability];
+        const lead = actLead(state, a);
+        return {
+          id: a.id, owner: a.owner, cardId: a.cardId, ability: a.ability, name: def.name, icon: def.icon, cost: def.cost,
+          unit: lead ? lead.id : null, uses: a.uses === Infinity ? -1 : a.uses, active: a.activeT > 0 ? r2(a.activeT) : 0,
+          cd: r2(Math.max(0, a.readyAt - state.time)), cdMax: def.cd || 0, nectar: a.data.nectar || undefined,
+          why: actBlocked(state, a.owner, a) || undefined,
+        };
+      }) : undefined,
       units: state.units.map((u) => ({
         id: u.id, owner: u.owner, cardId: u.cardId,
         x: r2(u.x), y: r2(u.y),
@@ -4545,6 +5513,10 @@
         rmp: u.mech && u.mech.ramp ? r2(Math.min(1, u.rampT / u.mech.ramp)) : undefined,
         hl: state.time - u.healedAt < 0.5 ? 1 : undefined,
         evo: u.evo ? 1 : undefined,
+        hero: u.hero ? 1 : undefined,
+        chp: u.champ ? 1 : undefined,
+        act: u.actId || undefined,
+        bst: u.boostT > 0 || u.focusT > 0 || u.guardT > 0 ? 1 : undefined,
         upg: u.upg || undefined,
         emp: u.mech && u.mech.empower && u.deployT <= 0 ? u.mech.empower.radius : undefined,
         dv: u.evo && state.time - u.divedAt < 0.5 ? 1 : undefined,
@@ -4552,6 +5524,7 @@
         rly: u.rally ? r2(u.rally) : undefined,
         form: u.form || undefined,
         boss: u.boss ? 1 : undefined,
+        st: u.seat ? 1 : undefined,
         mn: u.bossMinion ? 1 : undefined,
         grd: u.boss && state.boss && state.boss.guard ? 1 : undefined,
       })),
@@ -4560,6 +5533,8 @@
         hp: Math.round(Math.max(0, t.hp)), hpMax: t.hpMax, active: t.active, half: t.half,
         atk: since(t.lastAtkT), hit: since(t.hitT), stn: t.stunT > 0 ? 1 : 0,
         frz: t.frozenT > 0 ? 1 : undefined,
+        tt: t.troop && t.troop !== 'sentinel' ? t.troop : undefined,
+        ammo: t.ammo != null ? t.ammo : undefined,
       })),
       zones: state.zones.map((z) => ({
         id: z.id, kind: z.kind, owner: z.owner, cardId: z.cardId,
@@ -4638,7 +5613,7 @@
 
   // ─── AI opponent (rule based, sees only what a player could see) ─────────
 
-  function createAi(side, profile, seed) {
+  function createAi(side, profile, seed, seat) {
     let rng = Math.random;
     if (seed != null) {
       const box = { seed: seed | 0 };
@@ -4646,6 +5621,7 @@
     }
     return {
       side,
+      seat: seat === 1 ? 1 : 0,
       // plan: rank threats and score placements; lookahead: how many plays to try out in a copy of the match
       // replies / spellLook / pushLook switch the opponent model and the spell / attack look-ahead (all on by default)
       // mistakes: chance per play of a slip (hesitate, or place a little off); 0 for full strength
@@ -4861,6 +5837,15 @@
     const near = (e) => dist(pt.x, pt.y, e.x, e.y) - e.radius <= r * 0.9;
     const towersIn = ctx.enemyTowers.filter((t) => boxDist(pt.x, pt.y, t) <= r);
 
+    if (kind === 'clone') {
+      // Copies are worth most on troops already fighting
+      for (const u of ctx.mine) {
+        if (!near(u) || u.building || u.clone || u.costShare <= 0) continue;
+        value += u.costShare * (u.targetId ? 0.7 : 0.35);
+        count++;
+      }
+      return { value, count };
+    }
     if (kind === 'haste' || kind === 'heal') {
       for (const u of ctx.mine) {
         if (!near(u) || u.building && kind === 'heal' && u.lifetime) continue;
@@ -4952,7 +5937,7 @@
       const kind = c.zone ? c.zone.kind : c.proj;
       const flies = !c.instant && !c.zone && c.proj !== 'shock';
       const points = [];
-      if (kind === 'haste' || kind === 'heal') {
+      if (kind === 'haste' || kind === 'heal' || kind === 'clone') {
         ctx.mine.forEach((u) => { if (!u.building || kind === 'haste') points.push({ x: u.x, y: u.y }); });
       } else if (kind === 'spawn') {
         ctx.enemyTowers.forEach((t) => points.push({ x: t.x, y: t.y + (side === 'A' ? 2.2 : -2.2) }));
@@ -5758,7 +6743,19 @@
 
   /** Call every frame with the step size; returns the deploy result when the AI plays a card. */
   function aiUpdate(state, brain, dt) {
-    aiEmotes(state, brain, dt);
+    if (brain.seat === 1) return withSeat(state, brain.side, 1, () => aiUpdateSeat(state, brain, dt));
+    return aiUpdateSeat(state, brain, dt);
+  }
+
+  function aiUpdateSeat(state, brain, dt) {
+    // 2v2: a teammate who just played gets a moment to see it land first, so two AIs on one team
+    // don't both answer the same push (unless this one is about to waste elixir)
+    if (state.mates && brain.thinkT <= dt) {
+      const last = state.playLog[state.playLog.length - 1];
+      const p = state.players[brain.side];
+      if (last && last.owner === brain.side && last.seat !== (brain.seat || 0) && state.time - last.at < 1.1 && p.elixir < state.rules.maxElixir - 0.6) return null;
+    }
+    if (brain.seat !== 1) aiEmotes(state, brain, dt);
     if (!state.running) return null;
     // C.H.A.O.S.: answer an open upgrade choice first; nothing else happens while play is frozen
     if (state.chaos && aiChooseUpgrade(state, brain, dt)) return null;
@@ -5766,6 +6763,11 @@
     trackFoeElixir(state, brain, dt);
     brain.thinkT -= dt;
     if (brain.thinkT > 0) return null;
+    // Hero and Champion abilities: checked on every think, before a card play
+    if (state.acts.length && brain.profile.abilities !== false) {
+      const used = aiAbilities(state, brain);
+      if (used && used.ok) { brain.thinkT = Math.max(brain.thinkT, 0.4); return { ok: true, ability: used.act }; }
+    }
     const pr = brain.profile;
     brain.thinkT = pr.thinkMin + brain.rand() * (pr.thinkMax - pr.thinkMin);
     const t0 = clockMs();
@@ -5816,13 +6818,15 @@
     spawnDirect,
     castDirect,
     ARCHETYPES, VARIANTS, REMOVED_VARIANTS, migrateCardId, CARD_LIBRARY, CARD_MAP, STARTER_DECK, MAX_DECK, RARITY_ORDER,
-    getCardStatsAtLevel, towerStats, normalizeDeck,
+    getCardStatsAtLevel, towerStats, normalizeDeck, LEVEL_RULES, MAX_LEVEL, levelMult, startLevel, collectionLevel, deckTowerLevel, kingTowerLevel,
     createMatch, step, deploy, canDeploy, explainTargeting, canDeployOnSnapshot, inDeployZone, snapshot, takeFx, timeLeft,
     isRiverPoint, walkablePoint: (state, x, y, jump) => walkablePoint(state.nav, x, y, jump),
     findPath, enemyOf,
     createAi, aiUpdate, aiDecide, buildAiDeck, aiEvoPicks, assessThreats, foeCycle, foeModel, AI_EVAL,
     TOKEN_CARDS, MAX_ARENA,
     EVOLUTIONS, EVO_RULES, evolutionOf, evoReady, evolvedStats,
+    TOWER_TROOPS, towerTroopOf,
+    ABILITIES, HEROES, FORM_RULES, FORM_LIMITS, heroOf, isChampion, activate, actBlocked, massOf, moveFactor,
     CHAOS_UPGRADES, CHAOS_UPGRADE_MAP, CHAOS_POOL, UPGRADE_RARITIES, UPGRADE_RARITY_ORDER, upgradesFor, validateUpgrades, upgradedStats,
     chooseUpgrade, choicePaused, chaosDebug, makeOffers, scoreUpgrade,
     DEFAULT_RULES, normalizeRules, MODIFIERS, MOD_STACK, MOD_CAPS, combineModFx, playCost, SIZE_FORMS, cardMatches, applyCardMods,
